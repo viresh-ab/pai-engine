@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markelytics Project Archive — AI Assistant</title>
+  <link rel="icon" href="https://markelytics.ai/wp-content/uploads/2025/07/cropped-icon-02.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d10; --surface: #131619; --panel: #191d22;
+      --border: rgba(255,255,255,0.07); --accent: #f25749; --accent2: #c49a45;
+      --muted: #5a6270; --text: #e8eaed; --subtext: #9aa0ab;
+      --user-bg: #1e2229; --ai-bg: #14181f; --radius: 14px;
+      --shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html,body { height:100%; overflow:hidden; }
+    body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; font-size:15px; line-height:1.65; display:flex; }
+
+    /* ── Sidebar ── */
+    aside { width:280px; min-width:280px; background:var(--surface); border-right:1px solid var(--border); display:flex; flex-direction:column; overflow:hidden; }
+    .sidebar-top { padding:28px 24px 16px; border-bottom:1px solid var(--border); text-align:center; }
+    .logo-sub { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; font-family:'DM Mono',monospace; margin-top:6px; }
+
+    /* Stats row — from CSI */
+    .stats-row { display:flex; gap:8px; padding:14px 16px 4px; }
+    .stat-chip { flex:1; background:var(--accent); border-radius:8px; padding:8px 10px; text-align:center; }
+    .stat-chip .stat-val { font-family:'Syne',sans-serif; font-weight:700; font-size:18px; color:#fff; display:block; }
+    .stat-chip .stat-label { font-family:'DM Mono',monospace; font-size:9px; text-transform:uppercase; letter-spacing:1px; color:#fff; font-weight:600; }
+
+    .sidebar-section-label { font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:1.8px; color:var(--muted); padding:16px 24px 8px; }
+
+    .project-list { flex:1; overflow-y:auto; padding:0 12px 16px; }
+    .project-list::-webkit-scrollbar { width:4px; }
+    .project-list::-webkit-scrollbar-track { background:transparent; }
+    .project-list::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+
+    .project-item { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:8px; cursor:pointer; transition:background 0.15s; color:var(--subtext); font-size:13px; }
+    .project-item:hover { background:var(--panel); color:var(--text); }
+    .project-item .dot { width:5px; height:5px; border-radius:50%; background:var(--accent); opacity:0.4; flex-shrink:0; }
+    .project-item:hover .dot { opacity:1; }
+
+    /* Sidebar footer */
+    .sidebar-footer { border-top:1px solid var(--border); padding:14px 16px; }
+    .user-card { display:none; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:10px; }
+    .user-avatar { width:32px; height:32px; border-radius:8px; background:linear-gradient(135deg,rgba(242,87,73,0.2),rgba(242,87,73,0.05)); border:1px solid rgba(242,87,73,0.2); display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:700; font-size:11px; color:var(--accent); flex-shrink:0; }
+    .user-info { flex:1; min-width:0; }
+    .user-name { font-size:13px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .user-role { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px; }
+    .logout-btn { display:flex; align-items:center; justify-content:center; gap:6px; width:100%; background:transparent; border:1px solid var(--border); border-radius:8px; color:var(--muted); font-family:'DM Sans',sans-serif; font-size:12.5px; padding:7px 12px; cursor:pointer; transition:all 0.15s; }
+    .logout-btn:hover { border-color:var(--accent); color:var(--accent); background:rgba(242,87,73,0.05); }
+    .status-line { text-align:center; align-items:center; gap:6px; font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); padding:0 4px; margin-top:8px; }
+    .status-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#4caf7d; flex-shrink:0; animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    /* ── Main ── */
+    main { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+
+    /* ── Header ── */
+    header { padding:16px 36px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+    .header-left { display:flex; align-items:center; gap:12px; }
+    .header-logo-icon { width:28px; height:28px; background:rgba(242,87,73,0.08); border:1px solid rgba(242,87,73,0.18); border-radius:7px; display:flex; align-items:center; justify-content:center; }
+    .header-title { font-family:'Syne',sans-serif; font-weight:700; font-size:16px; letter-spacing:-0.5px; }
+    .header-title span { color:var(--accent); }
+    .header-right { display:flex; align-items:center; gap:10px; }
+    .badge { background:var(--panel); border:1px solid var(--border); border-radius:100px; padding:5px 14px; font-family:'DM Mono',monospace; font-size:11px; color:var(--subtext); }
+
+    /* Header user pill */
+    .header-user-pill { display:flex; align-items:center; gap:8px; background:var(--panel); border:1px solid var(--border); border-radius:100px; padding:5px 12px 5px 6px; font-size:12.5px; }
+    .header-user-pill .pill-avatar { width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg,rgba(242,87,73,0.25),rgba(242,87,73,0.07)); border:1px solid rgba(242,87,73,0.2); display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:700; font-size:9px; color:var(--accent); flex-shrink:0; }
+    .pill-name { font-weight:500; color:var(--text); }
+    .pill-sep { color:var(--border); display: none;}
+    .pill-role { color:var(--muted); font-family:'DM Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.5px;display:none }
+
+    .clear-btn { background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:8px; padding:6px 14px; font-family:'DM Sans',sans-serif; font-size:13px; cursor:pointer; transition:all 0.15s; }
+    .clear-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .header-logout-btn { display:flex; align-items:center; gap:5px; background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:8px; padding:6px 12px; font-family:'DM Sans',sans-serif; font-size:12.5px; cursor:pointer; transition:all 0.15s; white-space:nowrap; }
+    .header-logout-btn:hover { border-color:var(--accent); color:var(--accent); background:rgba(242,87,73,0.05); }
+
+    /* Export */
+    .export-wrap { position:relative; }
+    .export-btn { display:flex; align-items:center; gap:6px; background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:8px; padding:6px 14px; font-family:'DM Sans',sans-serif; font-size:13px; cursor:pointer; transition:all 0.15s; white-space:nowrap; }
+    .export-btn:hover { border-color:#4caf7d; color:#4caf7d; background:rgba(76,175,125,0.05); }
+    .export-dropdown { display:none; position:absolute; top:calc(100% + 8px); right:0; background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; min-width:170px; box-shadow:0 8px 32px rgba(0,0,0,0.5); z-index:100; animation:fadeUp 0.15s ease; }
+    .export-dropdown.open { display:block; }
+    .export-option { display:flex; align-items:center; gap:10px; padding:11px 16px; font-size:13px; color:var(--subtext); cursor:pointer; transition:background 0.15s,color 0.15s; }
+    .export-option:hover { background:var(--panel); color:var(--text); }
+    .export-option:not(:last-child) { border-bottom:1px solid var(--border); }
+    .exp-icon { font-size:15px; }
+
+    /* ── Messages ── */
+    #messages { flex:1; overflow-y:auto; padding:32px 36px; display:flex; flex-direction:column; gap:24px; }
+    #messages::-webkit-scrollbar { width:4px; }
+    #messages::-webkit-scrollbar-track { background:transparent; }
+    #messages::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+
+    /* Welcome */
+    .welcome-card { max-width:580px; margin:40px auto; text-align:center; animation:fadeUp 0.5s ease both; }
+    .welcome-title { font-family:'Syne',sans-serif; font-size:28px; font-weight:700; letter-spacing:-1px; margin-bottom:12px; }
+    .welcome-title span { color:var(--accent); }
+    .welcome-desc { color:var(--subtext); font-size:13px; margin-bottom:32px; line-height:1.7; }
+    .suggestion-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .suggestion-chip { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px 16px; text-align:left; cursor:pointer; transition:all 0.2s; color:var(--subtext); font-size:13px; line-height:1.4; }
+    .suggestion-chip:hover { border-color:var(--accent); color:var(--text); background:rgba(242,87,73,0.05); transform:translateY(-1px); }
+    .chip-icon { display:block; font-size:18px; margin-bottom:6px; }
+
+    /* Messages */
+    .msg-row { display:flex; gap:14px; animation:fadeUp 0.3s ease both; }
+    .msg-row.user { flex-direction:row-reverse; }
+    .avatar { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+    .avatar.ai { background:var(--panel); border:1px solid var(--border); overflow:hidden; }
+    .avatar.user { background:var(--panel); border:1px solid var(--border); font-family:'Syne',sans-serif; font-weight:700; font-size:12px; color:var(--accent); }
+    .bubble { max-width:680px; min-width:0; }
+    .bubble-inner { padding:14px 18px; border-radius:var(--radius); line-height:1.7; font-size:14.5px; }
+    .msg-row.user .bubble-inner { background:var(--user-bg); border:1px solid var(--border); border-top-right-radius:4px; color:var(--text); }
+    .msg-row.ai  .bubble-inner { background:var(--ai-bg);   border:1px solid var(--border); border-top-left-radius:4px;  color:var(--text); }
+
+    /* Markdown */
+    .bubble-inner strong { color:var(--accent); font-weight:600; }
+    .bubble-inner em { color:var(--subtext); font-style:italic; }
+    .bubble-inner code { background:rgba(255,255,255,0.07); padding:1px 6px; border-radius:4px; font-family:'DM Mono',monospace; font-size:13px; color:var(--accent); }
+    .bubble-inner ul { padding-left:18px; }
+    .bubble-inner li { margin:4px 0; }
+    .bubble-inner p+p { margin-top:10px; }
+    .bubble-inner h2 { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--text); margin:14px 0 6px; padding-bottom:4px; border-bottom:1px solid var(--border); }
+    .bubble-inner h3 { font-family:'Syne',sans-serif; font-size:13.5px; font-weight:700; color:var(--accent2); margin:12px 0 4px; }
+    .bubble-inner h4 { font-size:13px; font-weight:600; color:var(--subtext); margin:10px 0 3px; }
+    .bubble-inner h2:first-child,.bubble-inner h3:first-child { margin-top:0; }
+
+    /* Sources */
+    .sources-toggle { display:flex; align-items:center; gap:6px; margin-top:10px; padding:0 4px; font-size:12px; color:var(--muted); cursor:pointer; user-select:none; transition:color 0.15s; }
+    .sources-toggle:hover { color:var(--subtext); }
+    .sources-toggle svg { transition:transform 0.2s; }
+    .sources-toggle.open svg { transform:rotate(90deg); }
+    .sources-panel { display:none; margin-top:8px; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:10px; }
+    .sources-panel.open { display:block; }
+    .source-row { display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); font-size:12.5px; text-decoration:none; color:inherit; border-radius:6px; transition:background 0.15s,padding 0.15s; cursor:pointer; }
+    .source-row:hover { background:rgba(242,87,73,0.06); padding-left:6px; padding-right:6px; }
+    .source-row:hover .source-project { color:var(--accent); }
+    .source-row:last-child { border-bottom:none; padding-bottom:0; }
+    .source-icon { width:28px; height:28px; background:var(--panel); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+    .source-info { min-width:0; flex:1; }
+    .source-project { font-weight:600; color:var(--text); margin-bottom:2px; transition:color 0.15s; }
+    .source-detail { color:var(--muted); font-family:'DM Mono',monospace; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .source-open { flex-shrink:0; opacity:0; transition:opacity 0.15s; color:var(--muted); display:flex; align-items:center; }
+    .source-row:hover .source-open { opacity:1; }
+
+    /* Typing */
+    .typing-indicator .bubble-inner { display:flex; gap:5px; align-items:center; padding:14px 18px; }
+    .typing-dot { width:7px; height:7px; border-radius:50%; background:var(--accent); animation:typing 1.2s infinite; }
+    .typing-dot:nth-child(2) { animation-delay:0.2s; }
+    .typing-dot:nth-child(3) { animation-delay:0.4s; }
+    @keyframes typing { 0%,80%,100%{opacity:0.3;transform:scale(0.8)} 40%{opacity:1;transform:scale(1)} }
+
+    /* ── Input ── */
+    .input-area { border-top:1px solid var(--border); padding:20px 36px 24px; flex-shrink:0; background:var(--bg); }
+    .input-box { display:flex; align-items:flex-end; gap:10px; background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:12px 12px 12px 18px; transition:border-color 0.2s; }
+    .input-box:focus-within { border-color:var(--accent); }
+    #query-input { flex:1; background:transparent; border:none; outline:none; color:var(--text); font-family:'DM Sans',sans-serif; font-size:14.5px; resize:none; min-height:22px; max-height:120px; line-height:1.5; }
+    #query-input::placeholder { color:var(--muted); }
+    .send-btn { width:40px; height:40px; border-radius:10px; border:none; background:var(--accent); color:#0b0d10; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all 0.2s; }
+    .send-btn:hover { background:var(--accent2); transform:scale(1.05); }
+    .send-btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
+    .input-hint { margin-top:8px; font-size:11.5px; color:var(--muted); text-align:center; font-family:'DM Mono',monospace; }
+
+    /* ── Logout dialog ── */
+    .logout-overlay { display:none; position:fixed; inset:0; z-index:999; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); align-items:center; justify-content:center; }
+    .logout-overlay.show { display:flex; animation:fadeIn 0.2s ease; }
+    .logout-dialog { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:32px 36px; max-width:360px; width:90%; text-align:center; box-shadow:0 24px 64px rgba(0,0,0,0.7); animation:scaleIn 0.2s ease; }
+    .logout-dialog-icon { width:48px; height:48px; background:rgba(242,87,73,0.1); border:1px solid rgba(242,87,73,0.2); border-radius:12px; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; }
+    .logout-dialog h3 { font-family:'Syne',sans-serif; font-size:17px; font-weight:700; margin-bottom:8px; }
+    .logout-dialog p { color:var(--subtext); font-size:13.5px; margin-bottom:24px; line-height:1.5; }
+    .dialog-actions { display:flex; gap:10px; }
+    .dialog-cancel { flex:1; background:var(--panel); border:1px solid var(--border); border-radius:9px; color:var(--subtext); font-family:'DM Sans',sans-serif; font-size:13.5px; padding:10px; cursor:pointer; transition:all 0.15s; }
+    .dialog-cancel:hover { border-color:var(--subtext); color:var(--text); }
+    .dialog-confirm { flex:1; background:var(--accent); border:none; border-radius:9px; color:#fff; font-family:'Syne',sans-serif; font-weight:700; font-size:13.5px; padding:10px; cursor:pointer; transition:all 0.15s; }
+    .dialog-confirm:hover { background:#d9342a; }
+
+    /* ── Project Panel ── */
+    .proj-overlay { display:none; position:fixed; inset:0; z-index:998; background:rgba(0,0,0,0.7); backdrop-filter:blur(6px); align-items:flex-start; justify-content:flex-end; }
+    .proj-overlay.show { display:flex; animation:fadeIn 0.2s ease; }
+    .proj-panel { width:520px; height:100vh; background:var(--surface); border-left:1px solid var(--border); display:flex; flex-direction:column; animation:slideInRight 0.25s ease; overflow:hidden; }
+    @keyframes slideInRight { from{transform:translateX(40px);opacity:0} to{transform:translateX(0);opacity:1} }
+    .proj-panel-header { padding:20px 24px 16px; border-bottom:1px solid var(--border); display:flex; align-items:flex-start; gap:12px; flex-shrink:0; }
+    .proj-panel-icon { width:40px; height:40px; background:rgba(242,87,73,0.1); border:1px solid rgba(242,87,73,0.2); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+    .proj-panel-title { flex:1; min-width:0; }
+    .proj-panel-title h2 { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--text); margin:0 0 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; border:none; padding:0; }
+    .proj-panel-title .proj-client { font-size:12px; color:var(--muted); font-family:'DM Mono',monospace; }
+    .proj-panel-close { width:30px; height:30px; background:var(--panel); border:1px solid var(--border); border-radius:7px; cursor:pointer; color:var(--muted); display:flex; align-items:center; justify-content:center; font-size:16px; transition:all 0.15s; flex-shrink:0; }
+    .proj-panel-close:hover { border-color:var(--accent); color:var(--accent); }
+    .proj-panel-body { flex:1; overflow-y:auto; padding:20px 24px; }
+    .proj-panel-body::-webkit-scrollbar { width:4px; }
+    .proj-panel-body::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+    .proj-meta-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; }
+    .proj-tag { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:3px 10px; font-size:11px; font-family:'DM Mono',monospace; color:var(--subtext); }
+    .proj-tag.accent { border-color:rgba(242,87,73,0.3); color:var(--accent); }
+    .proj-ask-btn { width:100%; background:var(--accent); border:none; border-radius:9px; color:#fff; font-family:'Syne',sans-serif; font-weight:700; font-size:13px; padding:10px; cursor:pointer; margin-bottom:20px; transition:all 0.15s; display:flex; align-items:center; justify-content:center; gap:6px; }
+    .proj-ask-btn:hover { background:#d9342a; }
+    .proj-section-title { font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; }
+    .proj-section-title .count-badge { background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:1px 8px; font-size:10px; color:var(--subtext); }
+    .proj-block { margin-bottom:22px; }
+    .proj-gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:6px; }
+    .proj-gallery-item { aspect-ratio:1; border-radius:8px; overflow:hidden; background:var(--panel); border:1px solid var(--border); cursor:pointer; transition:all 0.15s; }
+    .proj-gallery-item:hover { border-color:var(--accent); transform:scale(1.02); }
+    .proj-gallery-item img { width:100%; height:100%; object-fit:cover; }
+    .proj-gallery-more { aspect-ratio:1; border-radius:8px; background:var(--panel); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--muted); font-family:'DM Mono',monospace; cursor:pointer; transition:all 0.15s; }
+    .proj-gallery-more:hover { border-color:var(--accent); color:var(--accent); }
+    .proj-video-item { display:flex; align-items:center; gap:10px; padding:8px 10px; background:var(--panel); border:1px solid var(--border); border-radius:8px; margin-bottom:6px; cursor:pointer; transition:all 0.15s; text-decoration:none; }
+    .proj-video-item:hover { border-color:var(--accent2); }
+    .proj-video-thumb { width:36px; height:36px; background:rgba(196,154,69,0.1); border:1px solid rgba(196,154,69,0.2); border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+    .proj-video-info { flex:1; min-width:0; }
+    .proj-video-name { font-size:12.5px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .proj-video-meta { font-size:11px; color:var(--muted); font-family:'DM Mono',monospace; }
+    .proj-file-item { display:flex; align-items:center; gap:10px; padding:8px 10px; background:var(--panel); border:1px solid var(--border); border-radius:8px; margin-bottom:6px; cursor:pointer; transition:all 0.15s; text-decoration:none; }
+    .proj-file-item:hover { border-color:var(--subtext); }
+    .proj-file-icon { width:32px; height:32px; background:var(--surface); border:1px solid var(--border); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+    .proj-file-info { flex:1; min-width:0; }
+    .proj-file-name { font-size:12.5px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .proj-file-meta { font-size:11px; color:var(--muted); font-family:'DM Mono',monospace; }
+    .proj-loading { text-align:center; padding:40px 0; color:var(--muted); font-size:13px; }
+    .proj-empty { text-align:center; padding:12px 0 4px; color:var(--muted); font-size:12px; font-style:italic; }
+
+    /* Lightbox */
+    .lightbox { display:none; position:fixed; inset:0; z-index:1100; background:rgba(0,0,0,0.92); align-items:center; justify-content:center; cursor:zoom-out; }
+    .lightbox.show { display:flex; }
+    .lightbox img { max-width:90vw; max-height:90vh; border-radius:8px; object-fit:contain; }
+    .lightbox-close { position:absolute; top:20px; right:24px; background:rgba(255,255,255,0.1); border:none; color:#fff; font-size:24px; width:40px; height:40px; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+
+    @keyframes fadeUp  { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+    @keyframes scaleIn { from{transform:scale(0.94);opacity:0} to{transform:scale(1);opacity:1} }
+    * { scrollbar-width:thin; scrollbar-color:var(--border) transparent; }
+  </style>
+</head>
+<body>
+
+<!-- ── Sidebar ── -->
+<aside>
+  <div class="sidebar-top">
+    <img src="https://markelytics.ai/wp-content/uploads/2025/02/MarkelyticsAiLogo-500px-01.png" height="30" alt="">
+    <div class="logo-sub">PAI - Engine</div>
+  </div>
+
+  <!-- Stats row — populated by JS -->
+  <div class="stats-row">
+    <div class="stat-chip">
+      <span class="stat-val" id="stat-projects">—</span>
+      <span class="stat-label">Projects</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-val" id="stat-clients">—</span>
+      <span class="stat-label">Clients</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section-label">Projects — click to explore</div>
+  <div class="project-list" id="project-list">
+    <div style="padding:8px 12px;color:var(--muted);font-size:13px;">Loading...</div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar" id="sidebar-avatar">—</div>
+      <div class="user-info">
+        <div class="user-name" id="sidebar-name">Loading…</div>
+        <div class="user-role" id="sidebar-role"></div>
+      </div>
+    </div>
+    <!-- <button class="logout-btn" onclick="showLogoutDialog()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign out
+    </button> -->
+  <div class="status-line">© 2026 Markelytics.AI. All Rights Reserved.
+    </div>
+  </div>
+</aside>
+
+<!-- ── Main ── -->
+<main>
+  <header>
+    <div class="header-left">
+      <div class="header-logo-icon">
+        <img src="https://markelytics.ai/wp-content/uploads/2025/07/cropped-icon-02.png" width="18" alt="" onerror="this.replaceWith('📊')">
+      </div>
+      <div class="header-title">Project Archive Intelligence <span>Copilot</span></div>
+    </div>
+    <div class="header-right">
+      <span class="badge">GPT-4o · RAG</span>
+      <button class="clear-btn" onclick="clearChat()">↺ Clear chat</button>
+      <div class="export-wrap" id="export-wrap">
+        <button class="export-btn" onclick="toggleExportMenu(event)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+        <div class="export-dropdown" id="export-dropdown">
+          <div class="export-option" onclick="exportChat('txt')"><span class="exp-icon">📄</span>Export as .txt</div>
+          <div class="export-option" onclick="exportChat('pdf')"><span class="exp-icon">🖨️</span>Export as PDF</div>
+          <div class="export-option" onclick="exportChat('md')"><span class="exp-icon">⬇️</span>Export as Markdown</div>
+        </div>
+      </div>
+      <button class="header-logout-btn" onclick="showLogoutDialog()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign out
+      </button>
+            <div class="header-user-pill">
+        <div class="pill-avatar" id="header-avatar">—</div>
+        <span class="pill-name" id="header-name">…</span>
+        <span class="pill-sep">·</span>
+        <span class="pill-role" id="header-role">…</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="messages">
+    <div class="welcome-card" id="welcome">
+      <div class="welcome-title">Ask your PAI <span>Copilot</span></div>
+      <div class="welcome-desc">Search all your project docs, reports &amp; research — instantly.<br>Click any project in the sidebar to explore its files.</div>
+      <div class="suggestion-grid">
+        <div class="suggestion-chip" onclick="sendSuggestion('List all projects')"><span class="chip-icon">📋</span>List all projects</div>
+        <div class="suggestion-chip" onclick="sendSuggestion('How many studies have we done so far?')"><span class="chip-icon">📊</span>How many studies done?</div>
+        <div class="suggestion-chip" onclick="sendSuggestion('Which projects are in the healthcare industry?')"><span class="chip-icon">🏥</span>Healthcare projects</div>
+        <div class="suggestion-chip" onclick="sendSuggestion('What clients have we worked with?')"><span class="chip-icon">🤝</span>Clients we worked with</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="input-area">
+    <div class="input-box">
+      <textarea id="query-input" placeholder="Ask about your projects, reports, clients…" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="send-btn" id="send-btn" onclick="sendMessage()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+    <div class="input-hint">Enter to send · Shift+Enter for new line</div>
+  </div>
+</main>
+
+<!-- ── Project Detail Panel ── -->
+<div class="proj-overlay" id="proj-overlay" onclick="handleProjOverlayClick(event)">
+  <div class="proj-panel" id="proj-panel">
+    <div class="proj-panel-header">
+      <div class="proj-panel-icon">📁</div>
+      <div class="proj-panel-title">
+        <h2 id="proj-title">Project</h2>
+        <div class="proj-client" id="proj-client"></div>
+      </div>
+      <button class="proj-panel-close" onclick="closeProjPanel()">✕</button>
+    </div>
+    <div class="proj-panel-body" id="proj-panel-body">
+      <div class="proj-loading">Loading project details…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Lightbox ── -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- ── Logout dialog ── -->
+<div class="logout-overlay" id="logout-overlay" onclick="handleOverlayClick(event)">
+  <div class="logout-dialog">
+    <div class="logout-dialog-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f25749" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    </div>
+    <h3>Sign out?</h3>
+    <p>You'll be returned to the login screen. Any unsaved chat history will be lost.</p>
+    <div class="dialog-actions">
+      <button class="dialog-cancel" onclick="hideLogoutDialog()">Cancel</button>
+      <button class="dialog-confirm" onclick="doLogout()">Sign out</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const messagesEl = document.getElementById('messages');
+  const inputEl    = document.getElementById('query-input');
+  const sendBtn    = document.getElementById('send-btn');
+  let currentUser  = null;
+  const chatHistory = [];
+
+  // ── Load user ──────────────────────────────────────────────────────────────
+  async function loadUser() {
+    try {
+      const res = await fetch('/api/me');
+      if (res.status === 401 || res.redirected) { window.location.href = '/login'; return; }
+      currentUser = await res.json();
+      const initials = currentUser.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+      document.getElementById('header-avatar').textContent  = initials;
+      document.getElementById('header-name').textContent    = currentUser.name;
+      document.getElementById('header-role').textContent    = currentUser.role;
+      document.getElementById('sidebar-avatar').textContent = initials;
+      document.getElementById('sidebar-name').textContent   = currentUser.name;
+      document.getElementById('sidebar-role').textContent   = currentUser.role;
+      const wd = document.querySelector('.welcome-desc');
+      if (wd) wd.innerHTML = `Welcome, <strong>${currentUser.name}</strong>! Search all your project docs, reports &amp; research — instantly.<br>Click any project in the sidebar to explore its files.`;
+    } catch(e) { console.warn('Could not load user', e); }
+  }
+  loadUser();
+
+  // ── Load projects + populate stats ────────────────────────────────────────
+  async function loadProjects() {
+    try {
+      const res = await fetch('/api/projects');
+      const { projects, projects_meta } = await res.json();
+      const list = document.getElementById('project-list');
+
+      // Stats
+      document.getElementById('stat-projects').textContent = projects.length;
+      const clients = new Set((projects_meta||[]).map(p=>p.client).filter(Boolean));
+      document.getElementById('stat-clients').textContent = clients.size || '—';
+
+      if (!projects.length) {
+        list.innerHTML = '<div style="padding:8px 12px;color:var(--muted);font-size:13px;">No projects found</div>';
+        return;
+      }
+      list.innerHTML = projects.map(p => `
+        <div class="project-item" onclick="openProjPanel('${p.replace(/'/g,"\\'")}')">
+          <span class="dot"></span>${p}
+        </div>
+      `).join('');
+    } catch(e) {
+      document.getElementById('project-list').innerHTML =
+        '<div style="padding:8px 12px;color:var(--muted);font-size:13px;">Could not load</div>';
+    }
+  }
+  loadProjects();
+
+  // ── Logout ─────────────────────────────────────────────────────────────────
+  function showLogoutDialog()  { document.getElementById('logout-overlay').classList.add('show'); }
+  function hideLogoutDialog()  { document.getElementById('logout-overlay').classList.remove('show'); }
+  function handleOverlayClick(e) { if (e.target===document.getElementById('logout-overlay')) hideLogoutDialog(); }
+  async function doLogout() {
+    try { await fetch('/api/logout',{method:'POST'}); } finally { window.location.href='/login'; }
+  }
+
+  // ── Input helpers ──────────────────────────────────────────────────────────
+  function autoResize(el) { el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,120)+'px'; }
+  function handleKey(e)   { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();} }
+  function sendSuggestion(text) { inputEl.value=text; sendMessage(); }
+
+  // ── Send message ───────────────────────────────────────────────────────────
+  async function sendMessage() {
+    const query = inputEl.value.trim();
+    if (!query) return;
+    const welcome = document.getElementById('welcome');
+    if (welcome) welcome.style.display = 'none';
+    appendMessage('user', query);
+    chatHistory.push({role:'user', content:query});
+    inputEl.value = '';
+    inputEl.style.height = 'auto';
+    sendBtn.disabled = true;
+    const typingId = addTyping();
+    try {
+      const res  = await fetch('/api/chat', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({query, history: chatHistory.slice(-10)})
+      });
+      const data = await res.json();
+      removeTyping(typingId);
+      if (data.error) {
+        appendMessage('ai','⚠️ '+data.error,[]);
+      } else {
+        appendMessage('ai', data.answer, data.sources||[]);
+        chatHistory.push({role:'assistant', content:data.answer});
+      }
+    } catch(e) {
+      removeTyping(typingId);
+      appendMessage('ai','⚠️ Could not reach the server. Make sure the backend is running.',[]);
+    }
+    sendBtn.disabled = false;
+    inputEl.focus();
+  }
+
+  // ── Append message ─────────────────────────────────────────────────────────
+  function appendMessage(role, text, sources=[]) {
+    const row    = document.createElement('div');
+    row.className = `msg-row ${role}`;
+    const avatar = document.createElement('div');
+    avatar.className = `avatar ${role}`;
+    if (role==='user') {
+      avatar.textContent = currentUser
+        ? currentUser.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)
+        : '👤';
+    } else {
+      const img = document.createElement('img');
+      img.src='https://markelytics.ai/wp-content/uploads/2025/07/cropped-icon-02.png';
+      img.alt='bot'; img.style.cssText='width:70%;height:70%;object-fit:cover;';
+      avatar.appendChild(img);
+    }
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    const inner = document.createElement('div');
+    inner.className = 'bubble-inner';
+    inner.innerHTML = mdToHtml(text);
+    bubble.appendChild(inner);
+
+    if (sources && sources.length) {
+      const srcToggle = document.createElement('div');
+      srcToggle.className = 'sources-toggle';
+      srcToggle.innerHTML = `
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        ${sources.length} source${sources.length>1?'s':''} used`;
+      const srcPanel = document.createElement('div');
+      srcPanel.className = 'sources-panel';
+      srcPanel.innerHTML = sources.map(s => {
+        const url = `/api/file/${encodeURIComponent(s.project)}/${encodeURIComponent(s.section)}/${encodeURIComponent(s.file)}`;
+        const ext = (s.file||'').split('.').pop().toLowerCase();
+        const ico = {pdf:'📄',pptx:'📊',ppt:'📊',docx:'📝',doc:'📝',xlsx:'📈',xls:'📈',txt:'📃'}[ext]||'📁';
+        return `<a class="source-row" href="${url}" target="_blank" rel="noopener noreferrer">
+          <div class="source-icon">${ico}</div>
+          <div class="source-info">
+            <div class="source-project">${s.project}</div>
+            <div class="source-detail">${s.section} / ${s.file}</div>
+          </div>
+          <div class="source-open"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></div>
+        </a>`;
+      }).join('');
+      srcToggle.addEventListener('click', ()=>{ srcToggle.classList.toggle('open'); srcPanel.classList.toggle('open'); });
+      bubble.appendChild(srcToggle);
+      bubble.appendChild(srcPanel);
+    }
+
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+    messagesEl.appendChild(row);
+
+    if (role === 'user') {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    } else {
+      // Double rAF ensures the browser fully paints the bubble before
+      // we measure its position — then scroll the container (not the window)
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const cRect = messagesEl.getBoundingClientRect();
+          const rRect = row.getBoundingClientRect();
+          messagesEl.scrollTop += rRect.top - cRect.top - 16;
+        });
+      });
+    }
+  }
+
+  // ── Typing indicator ───────────────────────────────────────────────────────
+  function addTyping() {
+    const id  = 'typing-'+Date.now();
+    const row = document.createElement('div');
+    row.className='msg-row ai typing-indicator'; row.id=id;
+    row.innerHTML=`<div class="avatar ai"><img src="https://markelytics.ai/wp-content/uploads/2025/07/cropped-icon-02.png" width="20" alt=""></div>
+      <div class="bubble"><div class="bubble-inner"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>`;
+    messagesEl.appendChild(row);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const cRect = messagesEl.getBoundingClientRect();
+        const rRect = row.getBoundingClientRect();
+        messagesEl.scrollTop += rRect.top - cRect.top - 16;
+      });
+    });
+    return id;
+  }
+  function removeTyping(id) { const el=document.getElementById(id); if(el) el.remove(); }
+
+  // ── Clear chat ─────────────────────────────────────────────────────────────
+  function clearChat() {
+    chatHistory.length = 0;
+    const greeting = currentUser ? `Welcome, <strong>${currentUser.name}</strong>!` : 'Hello!';
+    messagesEl.innerHTML = `
+      <div class="welcome-card" id="welcome">
+        <div class="welcome-title">Ask your PAI <span>Copilot</span></div>
+        <div class="welcome-desc">${greeting} Search all your project docs, reports &amp; research — instantly.<br>Click any project in the sidebar to explore its files.</div>
+        <div class="suggestion-grid">
+          <div class="suggestion-chip" onclick="sendSuggestion('List all projects')"><span class="chip-icon">📋</span>List all projects</div>
+          <div class="suggestion-chip" onclick="sendSuggestion('How many studies have we done so far?')"><span class="chip-icon">📊</span>How many studies done?</div>
+          <div class="suggestion-chip" onclick="sendSuggestion('Which projects are in the healthcare industry?')"><span class="chip-icon">🏥</span>Healthcare projects</div>
+          <div class="suggestion-chip" onclick="sendSuggestion('What clients have we worked with?')"><span class="chip-icon">🤝</span>Clients we worked with</div>
+        </div>
+      </div>`;
+  }
+
+  // ── Markdown → HTML ────────────────────────────────────────────────────────
+  function mdToHtml(text) {
+    let t = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const lines  = t.split('\n');
+    const output = [];
+    let inList   = false;
+    for (let i=0; i<lines.length; i++) {
+      let line = lines[i];
+      if (/^## (.+)/.test(line))  { if(inList){output.push('</ul>');inList=false;} output.push('<h2>'+line.replace(/^## /,'')+'</h2>'); continue; }
+      if (/^### (.+)/.test(line)) { if(inList){output.push('</ul>');inList=false;} output.push('<h3>'+line.replace(/^### /,'')+'</h3>'); continue; }
+      if (/^#### (.+)/.test(line)){ if(inList){output.push('</ul>');inList=false;} output.push('<h4>'+line.replace(/^#### /,'')+'</h4>'); continue; }
+      if (/^[-*•] (.+)/.test(line)) { if(!inList){output.push('<ul>');inList=true;} output.push('<li>'+inlineFormat(line.replace(/^[-*•] /,''))+'</li>'); continue; }
+      if (/^\d+\. (.+)/.test(line)) { if(inList){output.push('</ul>');inList=false;} if(!inList){output.push('<ul>');inList=true;} output.push('<li>'+inlineFormat(line.replace(/^\d+\. /,''))+'</li>'); continue; }
+      if (inList){output.push('</ul>');inList=false;}
+      output.push('<p>'+inlineFormat(line)+'</p>');
+    }
+    if (inList) output.push('</ul>');
+    return output.join('\n');
+  }
+  function inlineFormat(t) {
+    return t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`(.+?)`/g,'<code>$1</code>');
+  }
+
+  // ── Export ─────────────────────────────────────────────────────────────────
+  function toggleExportMenu(e) { e.stopPropagation(); document.getElementById('export-dropdown').classList.toggle('open'); }
+  document.addEventListener('click', ()=>{ document.getElementById('export-dropdown').classList.remove('open'); });
+
+  function exportChat(format) {
+    document.getElementById('export-dropdown').classList.remove('open');
+    const rows = messagesEl.querySelectorAll('.msg-row');
+    if (!rows.length) { alert('No chat to export yet. Ask a question first!'); return; }
+    const timestamp = new Date().toLocaleString();
+    const userName  = currentUser ? currentUser.name : 'User';
+
+    if (format === 'txt') {
+      let lines = ['Markelytics Project Archive — Chat Export',`Exported by : ${userName}`,`Date        : ${timestamp}`,'='.repeat(60),''];
+      rows.forEach(row => {
+        const isUser = row.classList.contains('user');
+        const bubble = row.querySelector('.bubble-inner');
+        if (!bubble) return;
+        lines.push(`[${isUser ? userName : 'ProArch AI'}]`);
+        lines.push(bubble.innerText.trim());
+        const sp = row.querySelector('.sources-panel');
+        if (sp) { const sr=sp.querySelectorAll('.source-project'); if(sr.length){lines.push('  Sources:');sr.forEach(s=>lines.push(`    • ${s.textContent.trim()}`));} }
+        lines.push('');
+      });
+      const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`proarch-chat-${Date.now()}.txt`; a.click(); URL.revokeObjectURL(a.href);
+
+    } else if (format === 'md') {
+      let lines = ['# Markelytics ProArch — Chat Export',`> Exported by **${userName}** on ${timestamp}`, ''];
+      rows.forEach(row => {
+        const isUser = row.classList.contains('user');
+        const bubble = row.querySelector('.bubble-inner');
+        if (!bubble) return;
+        lines.push(`### ${isUser ? '**You**' : '**ProArch AI**'}`);
+        lines.push(bubble.innerText.trim());
+        lines.push(''); lines.push('---'); lines.push('');
+      });
+      const blob=new Blob([lines.join('\n')],{type:'text/markdown'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`proarch-chat-${Date.now()}.md`; a.click(); URL.revokeObjectURL(a.href);
+
+    } else if (format === 'pdf') {
+      let html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>ProArch Chat Export</title><style>body{font-family:'Segoe UI',Arial,sans-serif;font-size:13px;color:#1a1a1a;max-width:780px;margin:40px auto;line-height:1.6}h1{font-size:18px;color:#f25749;margin-bottom:4px}.meta{font-size:11px;color:#777;margin-bottom:24px}.msg{margin-bottom:18px}.role{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}.role.user{color:#f25749}.role.ai{color:#4caf7d}.text{background:#f7f7f7;border-radius:8px;padding:12px 16px;white-space:pre-wrap;word-break:break-word}.sources{font-size:11px;color:#888;margin-top:6px;padding-left:8px}.sources span{display:block}hr{border:none;border-top:1px solid #e0e0e0;margin:24px 0}@media print{body{margin:20px}}</style></head><body><h1>Markelytics ProArch — Chat Export</h1><div class="meta">Exported by: <strong>${userName}</strong> &nbsp;|&nbsp; ${timestamp}</div><hr>`;
+      rows.forEach(row => {
+        const isUser=row.classList.contains('user'); const bubble=row.querySelector('.bubble-inner'); if(!bubble) return;
+        const text=bubble.innerText.trim();
+        html+=`<div class="msg"><div class="role ${isUser?'user':'ai'}">${isUser?userName:'ProArch AI'}</div><div class="text">${text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`;
+        const sp=row.querySelector('.sources-panel'); if(sp){const sr=sp.querySelectorAll('.source-project');if(sr.length){html+=`<div class="sources"><strong>Sources:</strong>`;sr.forEach(s=>{html+=`<span>• ${s.textContent.trim()}</span>`;});html+=`</div>`;}}
+        html+=`</div>`;
+      });
+      html+=`</body></html>`;
+      const win=window.open('','_blank'); win.document.write(html); win.document.close(); win.focus(); setTimeout(()=>win.print(),500);
+    }
+  }
+
+  // ── Project Detail Panel ───────────────────────────────────────────────────
+  function humanSize(b) { if(b<1024) return b+' B'; if(b<1048576) return (b/1024).toFixed(1)+' KB'; if(b<1073741824) return (b/1048576).toFixed(1)+' MB'; return (b/1073741824).toFixed(1)+' GB'; }
+  function fileIcon(ext) { return {'.zip':'🗜️','.rar':'🗜️','.7z':'🗜️','.tar':'🗜️','.gz':'🗜️','.mp4':'🎬','.mov':'🎬','.avi':'🎬','.3gp':'🎬','.mkv':'🎬','.pdf':'📄','.docx':'📝','.doc':'📝','.pptx':'📊','.ppt':'📊','.xlsx':'📈','.xls':'📈','.txt':'📃','.csv':'📊'}[ext]||'📁'; }
+
+  async function openProjPanel(projectName) {
+    document.getElementById('proj-title').textContent  = projectName;
+    document.getElementById('proj-client').textContent = '';
+    document.getElementById('proj-panel-body').innerHTML = '<div class="proj-loading">⏳ Loading project details…</div>';
+    document.getElementById('proj-overlay').classList.add('show');
+    try {
+      const res  = await fetch(`/api/project-details/${encodeURIComponent(projectName)}`);
+      const data = await res.json();
+      if (data.error) { document.getElementById('proj-panel-body').innerHTML=`<div class="proj-loading">⚠️ ${data.error}</div>`; return; }
+      renderProjPanel(data);
+    } catch(e) { document.getElementById('proj-panel-body').innerHTML='<div class="proj-loading">⚠️ Could not load project details.</div>'; }
+  }
+
+  function renderProjPanel(data) {
+    const meta = data.meta||{};
+    document.getElementById('proj-title').textContent  = data.project;
+    document.getElementById('proj-client').textContent = meta.client ? `Client: ${meta.client}` : '';
+    const tags=[];
+    if(meta.industry)    tags.push(`<span class="proj-tag accent">${meta.industry}</span>`);
+    if(meta.country)     tags.push(`<span class="proj-tag">${meta.country}</span>`);
+    if(meta.study_type)  tags.push(`<span class="proj-tag">${meta.study_type}</span>`);
+    if(meta.methodology) tags.push(`<span class="proj-tag">${meta.methodology}</span>`);
+    if(meta.year&&meta.year!=='Unknown') tags.push(`<span class="proj-tag">${meta.year}</span>`);
+    let html = '';
+    if(tags.length) html+=`<div class="proj-meta-tags">${tags.join('')}</div>`;
+    html+=`<button class="proj-ask-btn" onclick="closeProjPanel();sendSuggestion('Summarize ${data.project.replace(/'/g,"\\'")} project')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Ask your copilot about this project</button>`;
+    if(data.images.length>0){html+=`<div class="proj-block"><div class="proj-section-title">Photos<span class="count-badge">${data.counts.images}</span></div><div class="proj-gallery">`;data.images.slice(0,8).forEach(img=>{html+=`<div class="proj-gallery-item" onclick="openLightbox('${img.url}')"><img src="${img.url}" alt="${img.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\\'display:flex;align-items:center;justify-content:center;height:100%;font-size:24px;\\'>🖼️</div>'"></div>`;});if(data.counts.images>8)html+=`<div class="proj-gallery-more">+${data.counts.images-8} more</div>`;html+=`</div></div>`;}
+    if(data.videos.length>0){html+=`<div class="proj-block"><div class="proj-section-title">Videos<span class="count-badge">${data.counts.videos}</span></div>`;data.videos.forEach(v=>{html+=`<a class="proj-video-item" href="${v.url}" target="_blank" rel="noopener"><div class="proj-video-thumb">🎬</div><div class="proj-video-info"><div class="proj-video-name">${v.name}</div><div class="proj-video-meta">${v.section} · ${humanSize(v.size)}</div></div></a>`;});html+=`</div>`;}
+    if(data.zips.length>0){html+=`<div class="proj-block"><div class="proj-section-title">Archives &amp; Zips<span class="count-badge">${data.counts.zips}</span></div>`;data.zips.forEach(z=>{html+=`<a class="proj-file-item" href="${z.url}" download="${z.name}"><div class="proj-file-icon">${fileIcon(z.ext)}</div><div class="proj-file-info"><div class="proj-file-name">${z.name}</div><div class="proj-file-meta">${z.section} · ${humanSize(z.size)}</div></div></a>`;});html+=`</div>`;}
+    if(data.docs.length>0){html+=`<div class="proj-block"><div class="proj-section-title">Documents &amp; Files<span class="count-badge">${data.counts.docs}</span></div>`;data.docs.forEach(d=>{const iv=['.pdf','.txt','.csv'].includes(d.ext);html+=`<a class="proj-file-item" href="${d.url}" ${iv?'target="_blank"':`download="${d.name}"`} rel="noopener"><div class="proj-file-icon">${fileIcon(d.ext)}</div><div class="proj-file-info"><div class="proj-file-name">${d.name}</div><div class="proj-file-meta">${d.section} · ${humanSize(d.size)}</div></div></a>`;});html+=`</div>`;}
+    if(!data.images.length&&!data.videos.length&&!data.zips.length&&!data.docs.length) html+=`<div class="proj-empty">No files found in this project.</div>`;
+    if(data.sections.length) html+=`<div class="proj-block" style="margin-top:8px"><div class="proj-section-title">Sections</div><div class="proj-meta-tags">${data.sections.map(s=>`<span class="proj-tag">${s}</span>`).join('')}</div></div>`;
+    document.getElementById('proj-panel-body').innerHTML = html;
+  }
+
+  function closeProjPanel()         { document.getElementById('proj-overlay').classList.remove('show'); }
+  function handleProjOverlayClick(e){ if(e.target===document.getElementById('proj-overlay')) closeProjPanel(); }
+  function openLightbox(url)  { document.getElementById('lightbox-img').src=url; document.getElementById('lightbox').classList.add('show'); }
+  function closeLightbox()    { document.getElementById('lightbox').classList.remove('show'); document.getElementById('lightbox-img').src=''; }
+
+  document.addEventListener('keydown', e => {
+    if (e.key==='Escape') { closeLightbox(); closeProjPanel(); hideLogoutDialog(); }
+  });
+</script>
+</body>
+</html>

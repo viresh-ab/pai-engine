@@ -1,0 +1,414 @@
+Project ID,Project Name,Client,Industry,Country,Study Type,Methodology,Document Types,Deliverables,Year,Keywords,Sections Found
+P001,AJIO,Reliance Retail (AJIO),Fashion / Retail,India,Brand Tracking,Survey,"Analysis Plan, Data, Proposal, Questionnaire, Report",Brand Tracking Report,2017,"ajio, fashion","02_Proposal, 03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Reports"
+P002,ATMA Tyres,ATMA Tyres,Automotive,India,Customer Experience,Survey,"Brief, Proposal",CX Insights,2015,"automotive, tyres, atma","01_Brief, 02_Proposal"
+P002,Aarav Technology Limited Wearable Devices,Aarav Technology Limited,Technology,India,Customer Experience,Survey,"Analysis Plan, Brief, Data, Proposal, Questionnaire, Report",CX Insights,2020,"technology, aarav","01_Brief, 02_Proposal, 03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P004,Abilify UandA Wave 2,AbbVie / Otsuka,Healthcare / Pharma,India,Brand Tracking,Survey,Questionnaire,Brand Tracking Report,2015,"abilify, healthcare, uanda",03_Questionnaire
+P003,Acko,Acko,Insurance,India,Customer Experience,Survey,"Brief, Proposal, Questionnaire",CX Insights,2018,"insurance, acko","01_Brief, 02_Proposal, 03_Questionnaire"
+P004,Ad Syndicated Study,Syndicated Client,Advertising / Marketing,India,Ad Testing,Survey,"Data, Questionnaire",Ad Testing Results,2013,"syndicated, advertising","03_Questionnaire, 05_Data"
+P007,Ad Testing,Undisclosed,Advertising / Research,India,Ad Testing,Survey,"Analysis Plan, Proposal, Questionnaire",Ad Testing Results,2016,testing,"02_Proposal, 03_Questionnaire, 04_Analysis Plan"
+P005,Aditya Birla Grasim Paints,Aditya Birla Group (Grasim),Paints / Manufacturing,India,Customer Experience,Survey,"Analysis Plan, Data, Proposal, Questionnaire",CX Insights,2021,"birla, aditya, paints","02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data"
+P009,AirAsia,AirAsia India,Aviation,India,Market Research,Survey,Proposal,Market Insights,2016,"airasia, aviation",02_Proposal
+P006,Airtel,Bharti Airtel,Telecom,India,Market Research,Survey,"Analysis Plan, Data, Questionnaire, Report",Market Insights,2021,"telecom, airtel","03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P011,Allergan Dry Eye study,Allergan (AbbVie),Healthcare / Pharma,Canada,Market Research,Survey,Questionnaire,Market Insights,2015,"healthcare, dry, allergan",03_Questionnaire
+P012,Almarai Packaging Evaluation Survey,Almarai,FMCG / Dairy,Saudi Arabia,Packaging Test,Survey,Questionnaire,Packaging Evaluation,2020,"almarai, packaging, fmcg",03_Questionnaire
+P007,Amazon,Amazon India,E-commerce,India,Brand Tracking,Survey,"Analysis Plan, Data, Proposal, Questionnaire",Brand Tracking Report,2016,"e-commerce, amazon","02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data"
+P008,Amber Group of India (Commercial Refrigerator),Amber Group of India,Technology,India,Market Research,Survey,Proposal,Market Insights,2024,"amber, group, technology",02_Proposal
+P015,Amber Group of India (Partner Identification),Amber Group of India,Technology,China,Partner Research,Survey,Proposal,Partner Identification,2024,"group, amber, technology",02_Proposal
+P016,Amgen - Romosozumab Demand Study,Amgen,Healthcare / Pharma,India,Demand Study,Survey,Questionnaire,Demand Forecast,2016,"romosozumab, healthcare, amgen",03_Questionnaire
+P009,Amnet,Amnet (Dentsu),Advertising / Marketing,India,Customer Experience,Survey,"Data, Report",CX Insights,2015,"advertising, amnet","03_Questionnarie, 05_Data, 06_Report"
+P018,Analgesic study,Undisclosed Pharma,Healthcare / Pharma,Canada,Market Research,Survey,"Analysis Plan, Questionnaire",Market Insights,2011,"healthcare, analgesic","03_Questionnaire, 04_AnalysisPlan"
+P010,Aptar,Aptar Group,Packaging / FMCG,India,Market Research,Survey,"Analysis Plan, Brief, Data, Proposal, Questionnaire, Report",Market Insights,2020,"packaging, aptar","01_Brief, 02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P020,Arena,Arena Animation,Real Estate,India,Market Research,Survey,Proposal,Market Insights,2018,"real estate, arena",02_Proposal
+P021,Arla Packaging Test,Arla Foods,FMCG / Dairy,Global,Packaging Test,Survey,Questionnaire,Packaging Evaluation,2020,"arla, packaging, fmcg",03_Questionnaire
+P022,Ashirvad Pipes,Ashirvad Pipes (Aliaxis),Construction Materials,India,Market Research,Survey,Proposal,Market Insights,2018,"construction materials, pipes, ashirvad",02_Proposal
+P023,Asian Paints,Asian Paints,Paints / Manufacturing,India,Market Research,Survey,Report,Market Insights,2017,"paints, asian",06_Report
+P024,Asthma Research in Canada,Undisclosed Pharma,Healthcare / Pharma,Canada,Market Research,Survey,Questionnaire,Market Insights,2016,"healthcare, asthma, canada",03_Questionnaire
+P025,Axis Bank,Axis Bank,Banking / Financial Services,India,Market Research,Survey,"Brief, Proposal, Questionnaire",Market Insights,2020,"banking, bank, axis","01_Brief, 02_Proposal, 03_Questionnaire"
+P026,Axis Bank – Travel Forex Study,Axis Bank,Banking / Financial Services,India,Market Research,Survey,Proposal,Market Insights,2017,"banking, bank, axis",02_Proposal
+P027,BFSI,Undisclosed BFSI,Banking / Financial Services,India,Omnibus Study,Survey,"Analysis Plan, Data, Questionnaire, Report",Omnibus Insights,2017,"bfsi, banking","03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P028,BOTOX Chronic Migraine Study,Allergan (AbbVie),Healthcare / Pharma,India,Customer Experience,Survey,Questionnaire,CX Insights,2015,"chronic, healthcare, botox",03_Questionnaire
+P029,BOTOX Spasticity Study,Allergan (AbbVie),Healthcare / Pharma,India,Customer Experience,Survey,"Analysis Plan, Questionnaire",CX Insights,2015,"spasticity, healthcare, botox","03_Questionnaire, 04_AnalysisPlan"
+P030,BOTOX in OAB,Allergan (AbbVie),Healthcare / Pharma,India,Customer Experience,Survey,"Analysis Plan, Questionnaire",CX Insights,2015,"oab, healthcare, botox","03_Questionnaire, 04_AnalysisPlan"
+P031,BVPL,BVPL,Retail / FMCG,India,Partner Research,Survey,Proposal,Partner Identification,2011,bvpl,02_Proposal
+P032,Bain Car & Bike Study,Bain & Company,Automotive,India,Market Research,Survey,"Analysis Plan, Brief, Data, Proposal, Questionnaire, Report",Market Insights,2021,"car, automotive, bain","01_Brief, 02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P033,Bajaj Allianz,Bajaj Allianz,Insurance,India,Market Research,Survey,"Analysis Plan, Data, Questionnaire",Market Insights,2017,"bajaj, insurance, allianz","03_Questionnaire, 04_AnalysisPlan, 05_Data"
+P034,Bajaj Finserv,Bajaj Finserv,Insurance,India,Brand Tracking,Survey,"Analysis Plan, Brief, Data, Proposal, Questionnaire, Report",Brand Tracking Report,2019,"bajaj, insurance, finserv","01_Brief, 02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P035,Bajaj Finserv App Post Launch Study,Bajaj Finserv,Banking / Financial Services,India,App Research,Survey,"Analysis Plan, Brief, Data, Questionnaire, Report",App Experience Insights,2017,"banking, bajaj, finserv","01_Brief, 03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Reports"
+P036,Balaji Telefilms,Balaji Telefilms,Media / Entertainment,India,Market Research,Survey,Proposal,Market Insights,2016,"telefilms, balaji, media",02_Proposal
+P037,Beauty Care & Detergent,Undisclosed FMCG,FMCG,India,Market Research,Survey,Proposal,Market Insights,2016,"beauty, fmcg, care",02_Proposal
+P038,Bhima Chennai Study,Bhima Jewellers,Retail / Jewellery,India,Market Research,Survey,"Brief, Data, Proposal, Questionnaire, Report",Market Insights,2021,"chennai, bhima, retail","01_Brief, 02_Proposal, 03_Questionnaire, 05_Data, 06_Report"
+P039,Bhima Jewellers,Bhima Jewellers,Retail / Jewellery,India,Market Research,Survey,"Analysis Plan, Brief, Data, Proposal, Questionnaire, Report",Market Insights,2019,"retail, bhima, jewellers","01_Brief, 02_Proposal, 03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P040,BigBasket,BigBasket (Tata Digital),E-commerce,India,Market Research,Survey,"Data, Questionnaire, Report",Market Insights,2018,"e-commerce, bigbasket","03_Questionnaire, 04_AnaylsisPlan, 05_Data, 06_Report"
+P041,Bindu Group Mall Study,Bindu Group,Real Estate / Retail,USA,Customer Experience,Survey + FGD,"Analysis Plan, Brief, Data, Questionnaire, Report",CX Insights,2018,"bindu, group","01_Brief, 03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P042,Biodegradableproduts,Undisclosed,FMCG / Sustainability,UK,Market Research,Survey,Proposal,Market Insights,2019,biodegradableproduts,02_Proposal
+P043,Bipolar disparder and schizophrenia,Undisclosed Pharma,Healthcare / Pharma,Canada,Brand Tracking,Survey,Questionnaire,Brand Tracking Report,2013,"disparder, bipolar, healthcare",03_Questionnaire
+P044,Bonded Warehouse Market Study in Maharashtra,Undisclosed,Logistics,India,Market Research,Survey,Proposal,Market Insights,2017,"logistics, warehouse, bonded",02_Proposal
+P045,Bosch,Bosch India,Automotive,India,Market Research,Survey,Proposal,Market Insights,2015,"automotive, bosch",02_Proposal
+P046,Bottled Water Study,Undisclosed FMCG,FMCG,India,Market Research,Survey,Proposal,Market Insights,2017,"water, fmcg, bottled",02_Proposal
+P047,Brand Building Study,Undisclosed,Advertising / Marketing,India,Brand Study,Survey,"Brief, Proposal, Report",Brand Insights,2019,"building, advertising, brand","01_Brief, 02_Proposal, 06_Report"
+P048,ByteDance,ByteDance (TikTok),Technology,China,Market Research,Survey,Proposal,Market Insights,2012,"technology, bytedance",02_Proposal
+P049,CARE COORDINATION SERVICES,Undisclosed Healthcare,Healthcare,India,Market Research,Survey,Report,Market Insights,2018,"coordination, care",02-Proposal
+P050,CARP Member Adherence Survey,Canadian Association of Retired Persons (CARP),Healthcare / Pharma,Canada,Customer Experience,Survey,Questionnaire,CX Insights,2015,"carp, member",03_Questionnaire
+P051,CNB Research,CNB Research,Market Research,India,Market Research,Survey,Questionnaire,Market Insights,2013,cnb,03_Questionnaire
+P052,COPD Brand Equity Tracker,Undisclosed Pharma,Healthcare / Pharma,India,Brand Tracking,Survey,Questionnaire,Brand Tracking Report,2016,"copd, brand",03_Questionnaire
+P053,COPD Chart Audit,Undisclosed Pharma,Healthcare / Pharma,India,Market Research,Survey,Questionnaire,Market Insights,2015,"copd, chart",03_Questionnaire
+P054,CRISIL - Buses and Traveller,CRISIL,Transport / Research,India,Consumer Research,Survey,Proposal,Consumer Insights,2017,"crisil, buses",02_Proposal
+P055,CRISIL - Premium car study,CRISIL,Automotive,India,Market Research,Survey,Proposal,Market Insights,2017,"premium, crisil, automotive",02_Proposal
+P056,CRISIL - Product clinic commercial vehicle,CRISIL,Automotive,India,Product Research,Survey,Report,Product Insights,2017,"crisil, product, automotive",02_ Proposal
+P057,CRISIL - Retirement plans study,CRISIL,Insurance / Financial Research,India,Market Research,Survey,Proposal,Market Insights,2015,"crisil, retirement",02_Proposal
+P058,CRISIL - Supply Chain Management,CRISIL,Logistics / Research,India,Market Research,Survey,Proposal,Market Insights,2017,"supply, crisil",02_Proposal
+P059,CRISIL - Two wheeler study,CRISIL,Automotive / Research,India,Market Research,Survey,Proposal,Market Insights,2015,"two, crisil",02_Proposal
+P060,CRISIL CSAT,CRISIL,Financial Research,India,Customer Experience,Survey,Proposal,CX Insights,2019,"crisil, csat",02_Proposal
+P061,Canada Gastroenterologist - MO1600121,Undisclosed Pharma,Healthcare / Pharma,Canada,Customer Experience,Survey,Questionnaire,CX Insights,2016,"gastroenterologist, canada",03_Questionnaire
+P062,Canadian AF Patient,Undisclosed Pharma,Healthcare / Pharma,Canada,Medical Research,Survey,Questionnaire,Medical Insights,2015,"canadian, patient, healthcare",03_Questionnaire
+P063,Candela Partners,Candela Partners,Consulting / Investment,India,Customer Experience,Survey,Report,CX Insights,2019,"partners, candela",Proposal
+P064,Capital Float,Capital Float,FinTech / Lending,USA,Brand Study,Survey,Proposal,Brand Insights,2016,"float, capital",02_Proposal
+P065,Car Clinic - McKinsey,McKinsey & Company,Automotive,India,Market Research,Survey,"Proposal, Questionnaire",Market Insights,2015,"car, automotive, clinic","02_Proposal, 03_Questionnaire"
+P066,Carat Study,Carat (Dentsu),Advertising / Media,India,Market Research,Survey,Proposal,Market Insights,2017,carat,02_Proposal
+P067,Ceat,CEAT Tyres,Automotive / Tyres,India,Customer Experience,Survey,"Proposal, Questionnaire, Report",CX Insights,2020,ceat,"02_Proposal, 03_Questionnaire, 06_Report"
+P068,Centuary,Centuary Mattress,Retail / Home Furnishing,India,Usage & Attitude,Survey,"Analysis Plan, Data, Proposal, Questionnaire, Report",Tracking Study,2020,centuary,"02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P069,Chillies Study,Undisclosed FMCG,FMCG / Food,India,Customer Experience,Survey,"Analysis Plan, Brief, Data, Proposal, Questionnaire, Report",CX Insights,2017,chillies,"01_Brief, 02_Proposal, 03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P070,Christmas & New Year Study,Undisclosed,Retail / FMCG,India,Market Research,Survey,"Questionnaire, Report",Market Insights,2018,"christmas, new","03_Questionnaire, 06_Report"
+P071,Chumbak,Chumbak,Fashion / Lifestyle Retail,India,Brand Study,Survey,"Data, Proposal, Questionnaire, Report",Brand Insights,2019,chumbak,"02_Proposal, 03_Questionnaire, 05_Data, 06_Report"
+P072,ClearTax,ClearTax (Defmacro),FinTech / Taxation,India,Market Research,Survey,"Proposal, Report",Market Insights,2015,cleartax,"02_Proposal, 06_Report"
+P073,Cleferr,Cleferr,Technology,India,Market Research,Survey,Proposal,Market Insights,2023,cleferr,02_Proposal
+P074,Cloud Computing Services,Undisclosed Tech,Technology / Cloud,India,Market Research,Survey,Proposal,Market Insights,2017,"computing, cloud",02_Proposal
+P075,CoCa Cola - IPL,Coca-Cola India,FMCG / Sports Media,USA,Market Research,Survey,"Questionnaire, Report",Market Insights,2020,"cola, coca","03_Questionnaire, 06_Report"
+P076,Coffee_Cafe_Market_Study,Undisclosed FMCG,Food & Beverage,India,Market Research,Survey,"Questionnaire, Report",Market Insights,2019,,"03_Questionnaire, 06_Report"
+P077,Commercial Refrigerator,Undisclosed,Consumer Electronics / Industrial,India,Brand Tracking,Survey,"Brief, Data, Proposal, Questionnaire, Report",Brand Tracking Report,2025,"refrigerator, commercial","01_Brief, 02_Proposal, 03_Questionnaire, 05_Data, 06_Report"
+P078,Common Cold Study,Undisclosed Pharma,Healthcare / Pharma,India,Medical Research,Survey,"Analysis Plan, Questionnaire, Report",Medical Insights,2021,"healthcare, cold, common","03_Questionnaire, 04_Analysis Plan, 06_Report"
+P079,Continental Research,Continental Research,Market Research,Global,Market Research,Survey,Proposal,Market Insights,2019,continental,02_Proposal
+P080,Crisil Psychographic Analysis,CRISIL,Financial Research,India,Market Research,Survey,Proposal,Market Insights,2015,"crisil, psychographic",02_Proposal
+P081,DCG Consulting,DCG Consulting,Consulting / Technology,India,Market Research,Survey,Proposal,Market Insights,2025,"consulting, dcg",02_Proposal
+P082,DDB,DDB Mudra,Advertising,India,Market Research,Survey,Proposal,Market Insights,2016,ddb,02_Proposal
+P083,DHFL,DHFL,Housing Finance,India,Brand Tracking,Survey,"Proposal, Questionnaire, Report",Brand Tracking Report,2018,dhfl,"02_Proposal, 03_Questionnaire, 06_Report"
+P084,DND_LuvIt,LuvIt Chocolates,FMCG / Confectionery,India,Customer Experience,Survey + FGD,"Brief, Questionnaire, Report",CX Insights,2018,,"01_Brief, 03_Questionnaire, 06_Report"
+P011,DSM-Firmenich (Animal & Health),DSM-Firmenich,FMCG / Nutrition,Global,Market Research,Survey,Proposal,Market Insights,2022,"dsm, firmenich",02_Proposal
+P086,DSM-Firmenich (GTM for Mycofix),DSM-Firmenich,Agriculture / Animal Health,Global,Market Research,Survey,Proposal,Market Insights,2023,"dsm, firmenich",02_Proposal
+P087,DTH_Subscription,Undisclosed DTH Provider,Media / Telecom,India,Market Research,Survey,"Brief, Data, Report",Market Insights,2010,,"01_Brief, 05_Data, 06_Report"
+P088,Dairy Farmers,Undisclosed Dairy,FMCG / Dairy,India,Market Research,Survey,Proposal,Market Insights,2024,"dairy, farmers, fmcg",02_Proposal
+P089,Data Center Market,Undisclosed Tech,Technology / Infrastructure,India,Market Research,Survey,Proposal,Market Insights,2018,"data, center",02_Proposal
+P090,Datamatics (KSA Hydroponics),Datamatics,Agriculture / Technology,Saudi Arabia,Market Research,Survey,"Brief, Proposal",Market Insights,2018,"ksa, datamatics","01_Brief, 02_Proposal"
+P091,Datamatics (UAE Real Estate),Datamatics,Real Estate,UAE,Customer Experience,Survey,"Brief, Proposal",CX Insights,2015,"real estate, uae, datamatics","01_Brief, 02_Proposal"
+P092,Del Monte,Del Monte Foods,FMCG / Food,India,Market Research,Survey,Proposal,Market Insights,2019,"del, monte",02_Proposal
+P093,Deloitte,Deloitte,Consulting,India,Market Research,Survey,Proposal,Market Insights,2023,deloitte,02_Proposal
+P012,Demonetization & Usage of Financial Apps,Undisclosed BFSI,FinTech / Banking,USA,Syndicated Study,Survey,Report,Market Benchmark,2016,"usage, demonetization",06_Report
+P095,Dental Care,Undisclosed Pharma,Healthcare / Pharma / Dental,India,Segmentation Study,Survey,"Data, Proposal, Questionnaire, Report",Segmentation Report,2016,"dental, care","02_Proposal, 03_Questionnaire, 05_Data, 06_Report"
+P013,Dentsu & Sompo,Dentsu India / Sompo Japan Insurance,Insurance / Advertising,India,Customer Experience,Survey,"Analysis Plan, Data, Questionnaire, Report",CX Insights,2017,"dentsu, sompo","03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P097,Diabetes Reversal,Undisclosed Healthcare,Healthcare / Pharma,India,Medical Research,Survey,"Data, Questionnaire",Medical Insights,2021,"healthcare, reversal, diabetes","03_Questionnaire, 05_Data"
+P098,Diageo,Diageo India,FMCG / Beverages / Alcohol,India,Market Research,Survey,Proposal,Market Insights,2017,diageo,02_Proposal
+P099,Dieticians,Undisclosed Healthcare,Healthcare / Nutrition,India,Market Research,Survey + IDIs,"Data, Questionnaire, Report",Market Insights,2018,dieticians,"03_Questionnaire, 05_Data, 06_Report"
+P100,Digi Gap Solutions,Digi Gap Solutions,Technology,India,Market Research,Survey,Proposal,Market Insights,2023,"digi, gap",02_Proposal
+P101,Digital Doctor & Grant Kuo,Digital Doctor,Technology,USA,Medical Research,Survey,"Brief, Data, Questionnaire, Report",Medical Insights,2018,"digital, technology, doctor","01_Brief, 03_Questionnaires, 05_Data, 06_Report"
+P102,Digital Insurance Study,Undisclosed Insurance,Insurance,India,Market Research,Survey,"Analysis Plan, Data, Proposal, Report",Market Insights,2021,"digital, insurance","02_Proposal, 03_Questionnarie, 04_Analysis Plan, 05_Data, 06_Report"
+P103,Dotball,Dotball,Sports / Gaming,India,Market Research,Survey,Proposal,Market Insights,2018,dotball,02_Proposal
+P104,Double Tree,DoubleTree by Hilton,Hospitality,Australia,Customer Experience,Survey,"Brief, Data, Proposal, Questionnaire, Report",CX Insights,2022,"double, tree","01_Brief, 02_Proposal, 03_Questionnaire, 05_Data, 06_Report"
+P105,Dr. Reddy's Lab,Dr. Reddy's Laboratories,Healthcare / Pharma,India,Market Research,Survey,Proposal,Market Insights,2019,"reddy, lab",02_Proposal
+P106,Dresma,Dresma,Technology / E-commerce,India,Market Research,Survey,Proposal,Market Insights,2022,dresma,02_Proposal
+P107,Dressberry,Myntra (Dressberry),Fashion / Retail,India,Market Research,Survey,"Data, Proposal, Report",Market Insights,2014,dressberry,"02_Proposal, 04_AnaylsisPlan, 05_Data, 06_Report"
+P108,Dussehra,Undisclosed,Retail / FMCG / Events,India,Market Research,Survey,"Data, Questionnaire, Report",Market Insights,2018,dussehra,"03_Questionnaire, 05_Data, 06_Report"
+P109,Dust Mite Allergy Messaging Study,Undisclosed Pharma,Healthcare / Pharma,USA,Market Research,Survey,Questionnaire,Market Insights,2015,"mite, dust",03_Questionnaire
+P110,E-cigarette_Study_JnJ,Johnson & Johnson,Healthcare / Pharma,Canada,Market Research,Survey,Questionnaire,Market Insights,2016,,03_Questionnaire
+P111,E-commerce Beauty Products online,Undisclosed,FMCG,India,Market Research,Survey,Proposal,Market Insights,2017,"commerce, fmcg, beauty",02_Proposal
+P112,E-commerce Study,Undisclosed E-commerce,E-commerce,India,Syndicated Study,Survey,"Analysis Plan, Questionnaire, Report",Market Benchmark,2015,"commerce, e-commerce","03_Questionnaire, 04_Analysis Plan, 06_Reports"
+P113,EMI Network,Bajaj Finance (EMI Network),FinTech / Lending,India,Market Research,Survey,"Data, Questionnaire",Market Insights,2017,"network, emi","03_Questionnaire, 05_Data"
+P114,EdTech,Undisclosed EdTech,Education / Technology,UAE,Market Research,Survey,"Proposal, Report",Market Insights,2020,edtech,"02_Proposal, 06_Report"
+P115,Ekart,Ekart Logistics (Flipkart),Logistics / E-commerce,USA,Customer Experience,Survey,"Proposal, Questionnaire, Report",CX Insights,2016,ekart,"02_Proposal, 03_Questionnaire, 06_Report"
+P116,Electric Car,Undisclosed Automotive,Automotive,India,Syndicated Study,Survey,"Brief, Data, Proposal, Report",Market Benchmark,2018,"electric, automotive, car","01_Brief, 02_Proposal, 03_Questionnarie, 05_Data, 06_Reports"
+P014,Employee Engagement Survey,Undisclosed Corporate,Human Resources / Corporate,Canada,Market Research,Survey,Report,Market Insights,2013,"engagement, employee",03_Questionnarie
+P118,Energy Management Systems Survey,Undisclosed,Energy / Technology,India,Market Research,Survey,Proposal,Market Insights,2016,"energy, management",02_Proposal
+P119,Environics  BMS Employee Survey,Environics / BMS,Healthcare / Pharma,Canada,Market Research,Survey,Questionnaire,Market Insights,2013,"bms, environics, healthcare",03_Questionnaire
+P120,Eric Salmon & HuntPartners,Eric Salmon & Partners / Hunt Partners,Technology,Singapore,Market Research,Survey,"Analysis Plan, Proposal, Report",Market Insights,2020,"eric, salmon, technology","02_Proposal, 04_Analysis Plan, 06_Report"
+P121,Ertu_Positioning_Quant,ERTU,Media / Broadcasting,India,Market Research,Survey,Questionnaire,Market Insights,2016,,03_Questionnaire
+P015,FMCG,Undisclosed FMCG,FMCG,India,Packaging Test,Survey,Report,Packaging Evaluation,2016,fmcg,06_Report
+P123,Facit Digital,Facit Digital,Market Research / Technology,India,Market Research,Survey,Proposal,Market Insights,2017,"digital, facit",02_Proposal
+P124,Fantasy Sports Industy,Undisclosed Sports Tech,Sports / Gaming,India,Market Research,Survey,Proposal,Market Insights,2022,"sports, fantasy",02_Proposal
+P125,Fever Monitor study,Undisclosed Pharma,Healthcare / Pharma,India,Market Research,Survey,Questionnaire,Market Insights,2016,"monitor, fever",03_Questionnaire
+P126,Fincare,Fincare Small Finance Bank,Banking / Microfinance,India,Product Research,Survey,"Analysis Plan, Data, Questionnaire, Report",Product Insights,2018,fincare,"03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P127,Fitness Industry,Undisclosed Fitness,Health & Fitness,India,Market Research,Survey,Proposal,Market Insights,2025,"fitness, industry",02_Proposal
+P128,FlavoredBeer,Undisclosed Beverage,FMCG / Beverages / Alcohol,India,Market Research,Survey,"Proposal, Questionnaire",Market Insights,2021,flavoredbeer,"02_Proposal, 03_Questionnaire"
+P129,Flipkart - August Campaign,Flipkart,E-commerce,India,Ad Testing,Survey,"Brief, Data, Proposal, Questionnaire, Report",Ad Testing Results,2021,"e-commerce, flipkart, august","01_Brief, 02_Proposal, 03_Questionnaire, 04_Anaylsis Plan, 05_Data, 06_Report"
+P130,Flipkart - BBD,Flipkart,E-commerce,India,Market Research,Survey,"Analysis Plan, Brief, Data, Proposal, Questionnaire, Report",Market Insights,2020,"e-commerce, bbd, flipkart","01_Brief, 02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Reports"
+P131,Flipkart - Dealshare,Flipkart,E-commerce,India,Market Research,Survey,Report,Market Insights,2021,"dealshare, e-commerce, flipkart",06_Report
+P016,Flipkart Brand Track,Flipkart,E-commerce,India,Brand Tracking,Survey,"Brief, Data, Questionnaire, Report",Brand Tracking Report,2016,"e-commerce, flipkart, brand","01_Brief, 03_Questionnaire, 04_AnaylsisPlan, 05_Data, 06_Report"
+P017,Flipkart LA Campaign,Flipkart,E-commerce,India,Customer Experience,Survey,"Brief, Data, Proposal, Questionnaire, Report",CX Insights,2017,"e-commerce, campaign, flipkart","01_Brief, 02_Proposal, 03_Questionnaire, 05_Data, 06_Report"
+P018,Flipkart Lifestyle 1 Day TAT,Flipkart,E-commerce,India,Market Research,Survey,"Data, Proposal, Questionnaire, Report",Market Insights,2016,"e-commerce, lifestyle, flipkart","02_Proposal, 03_Questionnaire, 05_Data, 06_Report"
+P019,Flipkart Sale AV Testing,Flipkart,E-commerce,India,Customer Experience,Survey,"Brief, Proposal, Questionnaire, Report",CX Insights,2017,"e-commerce, sale, flipkart","01_Brief, 02_Proposal, 03_Questionnaire, 06_Report"
+P020,Flipkart sec c study,Flipkart,E-commerce,India,Brand Tracking,Survey,"Analysis Plan, Brief, Data, Questionnaire, Report",Brand Tracking Report,2016,"e-commerce, sec, flipkart","01_Brief, 03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P021,Flonase Allergy Relief Nasal Spray,Haleon (GSK Consumer),Healthcare / Pharma,USA,Market Research,Survey,Questionnaire,Market Insights,2016,"allergy, flonase",03_Questionnaire
+P022,Food & Snacking Habits,Undisclosed FMCG,FMCG / Food,India,Market Research,Survey,Questionnaire,Market Insights,2017,"food, snacking",03_Questionnaire
+P023,Food Monitor,Undisclosed,FMCG / Food,India,Customer Experience,Survey,"Analysis Plan, Data, Questionnaire, Report",CX Insights,2016,"monitor, food","03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P024,Furniture Renting Study,Undisclosed,Retail / Home Furnishing,India,Market Research,Survey,"Questionnaire, Report",Market Insights,2017,"renting, furniture","03_Questionnaire, 06_Report"
+P025,Future Factory,Future Factory,Consulting / Design,India,Market Research,Survey,Proposal,Market Insights,2017,"factory, future",02_Proposal
+P026,GMI,GMI (Global Market Insite),Market Research,Singapore,Brand Tracking,Survey,"Questionnaire, Report",Brand Tracking Report,2014,gmi,"03_Questionnaire, 06_Report"
+P027,GOJO K-12 Hand Sanitizer Study,GOJO Industries,FMCG / Hygiene / Education,USA,Market Research,Survey,Questionnaire,Market Insights,2015,"hand, gojo",03_Questionnaire
+P028,GTM of System Integration & Implementation (DCG Consulting),DCG Consulting,Consulting / Technology,India,Market Research,Survey,Proposal,Market Insights,2025,"system, gtm",02_Proposal
+P029,Galaxy Chocolates,Mars (Galaxy),FMCG / Confectionery,India,Customer Experience,Survey,"Analysis Plan, Brief, Data, Proposal, Questionnaire, Report",CX Insights,2022,"galaxy, chocolates","01_Brief, 02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P030,Gallup Study on Beauty Salons,Gallup,FMCG,India,Customer Experience,Survey,Questionnaire,CX Insights,2011,"gallup, beauty, fmcg",03_Questionnaire
+P031,GenY,GenY Medium,Market Research,India,Market Research,Survey,Proposal,Market Insights,2019,geny,02_Proposal
+P032,General Mills_Pillsbury,General Mills (Pillsbury),FMCG / Food,India,Market Research,Survey,Proposal,Market Insights,2019,general,02_Proposal
+P033,Gensets,Undisclosed,Industrial / Power Equipment,India,Brand Study,Survey,"Brief, Report",Brand Insights,2017,gensets,"01_Brief, 06_Report"
+P034,Geriatric Care Coordination Services,Undisclosed Healthcare,Healthcare / Elder Care,India,Market Research,Survey,Proposal,Market Insights,2025,"care, geriatric",02_Proposal
+P035,Gimmicks Productions,Gimmicks Productions,Events / Entertainment,India,Market Research,Survey,Proposal,Market Insights,2019,"gimmicks, productions",02_Proposal
+P036,Glamrada,Glamrada,Beauty / Personal Care,India,Market Research,Survey,Proposal,Market Insights,2019,glamrada,02_Proposal
+P037,Glaucoma Ophthalmologists,Undisclosed Pharma,Healthcare / Pharma,India,Customer Experience,Survey,Questionnaire,CX Insights,2016,"ophthalmologists, glaucoma, healthcare",03_Questionnaire
+P038,Global Recruitment,Undisclosed,HR / Recruitment,India,Customer Experience,Survey,Questionnaire,CX Insights,2013,recruitment,03_Questionnaire
+P039,Goa Carbon Limited (GCL),Goa Carbon Limited,Industrial / Carbon,India,Market Research,Survey,Proposal,Market Insights,2025,"carbon, goa",02_Proposal
+P040,Grad college,Undisclosed Education,Education,India,Market Research,Survey,Proposal,Market Insights,2016,"college, grad",02_Proposal
+P041,Gujarat Fluorochemicals Limited (GFL),Gujarat Fluorochemicals Limited,Chemicals / Fluorochemicals,India,Market Research,Survey,Proposal,Market Insights,2018,"gujarat, fluorochemicals",02_Proposal
+P042,Gynoveda,Gynoveda,Healthcare / Wellness,India,Market Research,Survey,Proposal,Market Insights,2019,gynoveda,02_Proposal
+P043,HCP Becel Wave 3,Unilever (Becel),FMCG / Food / Health,Canada,Brand Tracking,Survey,"Analysis Plan, Questionnaire",Brand Tracking Report,2012,"becel, hcp","03_Questionnaire, 04_AnalysisPlan"
+P044,HDFC,HDFC Bank,Insurance,India,Brand Tracking,Survey,"Analysis Plan, Brief, Data, Proposal, Questionnaire, Report",Brand Tracking Report,2017,"insurance, hdfc","01_Brief, 02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P045,HIV physician survey,Undisclosed Pharma,Healthcare / Pharma,Canada,Medical Research,Survey,Questionnaire,Medical Insights,2013,"physician, hiv, healthcare",03_Questionnaire
+P046,HVT,Undisclosed,Market Research,Australia,Market Research,Survey,Proposal,Market Insights,2017,hvt,02_Proposal
+P047,Handiman,Handiman Services,Home Services,India,Market Research,Survey,Proposal,Market Insights,2018,handiman,02_Proposal
+P048,Hanobar Chocolates,Hanobar,FMCG / Confectionery,India,Market Research,Survey,Proposal,Market Insights,2016,"hanobar, chocolates",02_Proposal
+P049,Hatsun Masala buttermilk,Hatsun Agro,FMCG / Beverages,India,Market Research,Survey,Proposal,Market Insights,2017,"masala, hatsun",02_Proposal
+P050,Havas,Havas Media,Advertising / Media,India,Customer Experience,Survey,"Data, Questionnaire",CX Insights,2011,havas,"03_Questionnaire, 05_Data"
+P051,Health Canada Study on Accutane,Health Canada,Healthcare / Pharma,Canada,Customer Experience,Survey,Questionnaire,CX Insights,2012,"health, canada",03_Questionnaire
+P052,Healthcare Sunscreen Study,Undisclosed Pharma,FMCG / Skincare,India,Market Research,Survey,"Brief, Questionnaire, Report",Market Insights,2022,"sunscreen, healthcare","01_Brief, 03_Questionnaire, 06_Report"
+P053,Henkel,Henkel India,FMCG / Adhesives / Personal Care,India,Market Research,Survey,Proposal,Market Insights,2018,henkel,02_Proposal
+P054,Herbalife,Herbalife India,FMCG / Nutrition / Health,India,Customer Experience,Survey,"Brief, Data, Questionnaire, Report",CX Insights,2016,herbalife,"01_Brief, 03_Questionnaire, 05_Data, 06_Report"
+P055,Himalaya Diaper Study,The Himalaya Drug Company,FMCG / Baby Care,India,Market Research,Survey,"Analysis Plan, Data",Market Insights,2020,"himalaya, diaper","04_AnalysisPlan, 05_Data"
+P056,Himalaya Facial Wipes Study,The Himalaya Drug Company,FMCG / Personal Care,India,Market Research,Survey,"Analysis Plan, Brief, Data, Proposal, Questionnaire, Report",Market Insights,2020,"himalaya, facial","01_Brief, 02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P057,Hindustan Media Ventures Ltd,Hindustan Media Ventures Ltd,Media / Entertainment,India,Market Research,Survey,Proposal,Market Insights,2016,"media, hindustan",02_Proposal
+P058,Hindustan Times,Hindustan Times,Media,India,Usage & Attitude,Survey,"Analysis Plan, Data, Proposal, Questionnaire, Report",Tracking Study,2016,"times, hindustan","02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P059,Home Wound Care Study,Undisclosed Pharma,Healthcare / Pharma,USA,Customer Experience,Survey,"Analysis Plan, Data, Questionnaire",CX Insights,2014,"home, wound","03_Questionnaire, 04_AnalysisPlan, 05_Data"
+P060,Hunt Partners IBR,Hunt Partners,Executive Search,UK,Customer Experience,Survey,"Data, Questionnaire, Report",CX Insights,2018,"hunt, partners","03_Questionnaire, 04_AnaylsisPlan, 05_Data, 06_Report"
+P061,Hunt Partners and Eric Salmon,Hunt Partners / Eric Salmon,Technology,USA,Market Research,Survey,"Data, Proposal, Questionnaire, Report",Market Insights,2021,"hunt, partners, technology","02_Proposal, 03_Questionnaire, 04_AnaylsisPlan, 05_Data, 06_Report"
+P062,IAGE CBSE School,IAGE,Education,India,Market Research,Survey,Proposal,Market Insights,2015,"iage, cbse",02_Proposal
+P063,ICICI,ICICI Bank,Banking / Financial Services,India,Brand Tracking,Survey,"Brief, Data, Proposal, Questionnaire, Report",Brand Tracking Report,2020,icici,"01_Brief, 02_Proposal, 03_Questionnaire, 04_AnalaysisPlan, 05_Data, 06_Report"
+P064,IKEA,IKEA India,Retail / Home Furnishing,India,Market Research,Survey,Proposal,Market Insights,2018,ikea,02_Proposal
+P065,IMDA,Infocomm Media Development Authority (IMDA),Technology / Media Regulation,Singapore,Market Research,Survey,"Analysis Plan, Questionnaire, Report",Market Insights,2016,imda,"03_Questionnaire, 04_Analysis plan, 06_Report"
+P066,IPL 2019,BCCI / Star Sports,Sports / Media,India,Brand Study,Survey,"Analysis Plan, Proposal, Questionnaire, Report",Brand Insights,2019,"advertising, ipl","02_Proposal, 03_Questionnaire, 04_Analysis Plan, 06_Report"
+P067,IPL 2020,BCCI / Star Sports,Media / Entertainment,India,Syndicated Study,Survey,"Proposal, Questionnaire, Report",Market Benchmark,2020,"media, ipl","02_Proposal, 03_Questionnaire, 06_Report"
+P068,IPL 2021,BCCI / Star Sports,Sports / Media,India,Brand Study,Survey,"Proposal, Questionnaire, Report",Brand Insights,2021,ipl,"02_Proposal, 03_Questionnaire, 06_Report"
+P069,IPL 2022,BCCI / Star Sports,Sports / Media,India,Brand Study,Survey,Proposal,Brand Insights,2022,"advertising, ipl",02_Proposal
+P070,ITW CoinDCX Cryptocurrency study,CoinDCX,FinTech / Cryptocurrency,India,Customer Experience,Survey,"Brief, Proposal, Questionnaire",CX Insights,2021,"coindcx, itw","01_Brief, 02_Proposal, 03_Questionnaire"
+P071,ITW Healthians,Healthians,Healthcare / Diagnostics,India,Market Research,Survey,Report,Market Insights,2022,"healthians, itw",06_Report
+P072,ITW OneCard,OneCard (FPL Technologies),FinTech / Credit Card,India,Market Research,Survey,"Analysis Plan, Questionnaire, Report",Market Insights,2022,"itw, onecard","03_Questionnaire, 04_AnalysisPlan, 06_Report"
+P073,ITW Unacademy & CRED,Unacademy / CRED,EdTech / FinTech,India,Brand Study,Survey,"Data, Proposal, Questionnaire, Report",Brand Insights,2022,"unacademy, itw","02_Proposal, 03_Questionnaire, 04_AnaylsisPlan, 05_Data, 06_Report"
+P074,Idea,Vodafone Idea,Telecom,India,Customer Experience,Survey,"Brief, Data, Proposal",CX Insights,2017,idea,"01_Brief, 02_Proposal, 03_Questionnarie, 05_Data"
+P075,Immigration Study,NaukriVisa,Travel / Immigration,USA,Market Research,Survey,Proposal,Market Insights,2017,immigration,02_Proposal
+P076,Indonesia RTE Study,Undisclosed FMCG,FMCG / Food,Indonesia,Market Research,Survey,Proposal,Market Insights,2021,"indonesia, rte",02_Proposal
+P077,Intas,Intas Pharmaceuticals,Healthcare / Pharma,India,Customer Experience,Survey,"Data, Proposal, Report",CX Insights,2025,intas,"02_Proposal, 05_Data, 06_Report"
+P078,Ipsos screener,Ipsos,Market Research,India,Market Research,Survey,Questionnaire,Market Insights,2014,"screener, ipsos",03_Questionnaire
+P079,J & K Bank,J&K Bank,Banking / Financial Services,India,Customer Experience,Survey,Proposal,CX Insights,2024,"banking, bank",02_Proposal
+P080,JNJ Pain,Johnson & Johnson,Healthcare / Pharma,India,Brand Tracking,Survey,Questionnaire,Brand Tracking Report,2014,"pain, jnj",03_Questionnaire
+P081,JORDYBLUE,JORDYBLUE,Fashion / Retail,India,Customer Experience,Survey,"Brief, Proposal",CX Insights,2017,jordyblue,"01_Brief, 02_Proposal"
+P082,JR Housing,JR Housing,Real Estate,India,Market Research,Survey,Proposal,Market Insights,2019,"housing, real estate",02_Proposal
+P083,JUST EGG,Eat Just (JUST EGG),FMCG / Food,USA,Market Research,Survey,Questionnaire,Market Insights,2020,"egg, just","01_Proposal, 03_Questionnaire"
+P084,Jain University,Jain University,Education,India,Customer Experience,Survey,Proposal,CX Insights,2017,"university, jain",02_Proposal
+P085,Jana Bank,Jana Small Finance Bank,Banking / Financial Services,India,Brand Tracking,Survey,"Analysis Plan, Data, Proposal, Questionnaire, Report",Brand Tracking Report,2017,"banking, jana, bank","02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P086,Janaagraha,Janaagraha,Non-Profit / Urban Governance,India,Market Research,Survey,Proposal,Market Insights,2018,janaagraha,02_Proposal
+P087,Jawed Habib,Jawed Habib Hair & Beauty,Beauty / Personal Care,India,Product Research,Survey,Proposal,Product Insights,2022,"habib, jawed",02_Proposal
+P088,Jio,Reliance Jio,Telecom,India,Syndicated Study,Survey,"Analysis Plan, Brief, Data, Proposal, Questionnaire, Report",Market Benchmark,2016,"telecom, jio","01_Brief, 02_Proposal, 03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P089,JnJ Constipation and Hemorroid Professional,Johnson & Johnson,Healthcare / Pharma,India,Customer Experience,Survey,Questionnaire,CX Insights,2015,"constipation, jnj",03_Questionnaire
+P090,JnJ Dermatology_SIP_Tracker_ATT01339,Johnson & Johnson,Healthcare / Pharma,India,Brand Tracking,Survey,"Analysis Plan, Brief, Data, Questionnaire",Brand Tracking Report,2015,jnj,"01_Brief, 03_Questionnaire, 04_AnalysisPlan, 05_Data"
+P091,JnJ Oral Care SIP + Global Performance Tracker,Johnson & Johnson,Healthcare / Pharma,Global,Brand Tracking,Survey,Questionnaire,Brand Tracking Report,2015,"oral, jnj",03_Questionnaire
+P092,JnJ Pediatrics SIP Tracker - ATT01333,Johnson & Johnson,Healthcare / Pharma,India,Brand Tracking,Survey,Questionnaire,Brand Tracking Report,2015,"pediatrics, jnj",03_Questionnaire
+P093,JnJ Pharmacist Study,Johnson & Johnson,Healthcare / Pharma,India,Brand Tracking,Survey,Questionnaire,Brand Tracking Report,2015,"pharmacist, jnj",03_Questionnaire
+P094,K T & G,KT&G Corporation,FMCG / Tobacco,South Korea,Market Research,Survey,Proposal,Market Insights,2019,,02_Proposal
+P095,KIAL,Kempegowda International Airport (BIAL),Aviation / Infrastructure,India,Market Research,Survey,Proposal,Market Insights,2019,kial,02_Proposal
+P096,Kerala Automobiles Limited (KAL),Kerala Automobiles Limited,Automotive,India,Customer Experience,Survey,Proposal,CX Insights,2024,"automobiles, kerala",02_Proposal
+P097,Khalid (Funding),Undisclosed,Financial Services,Singapore,Market Research,Survey,"Brief, Proposal",Market Insights,2019,"funding, khalid","01_Brief, 02_Proposal"
+P098,Kohler,Kohler India,Home Appliances / Sanitaryware,India,Market Research,Survey,"Analysis Plan, Data, Proposal, Questionnaire",Market Insights,2015,kohler,"02_Proposal, 03_Questionnaire, 04_Analysis Plan, 05_Data"
+P099,Kook n Keech,Myntra (Kook n Keech),Fashion / Retail,India,Customer Experience,Survey,"Analysis Plan, Proposal, Questionnaire, Report",CX Insights,2016,"kook, keech","02_Proposal, 03_Questionnaire, 04_Analysis Plan, 06_Report"
+P100,Kotat Bank,Kotak Mahindra Bank,Banking / Financial Services,India,Market Research,Survey,Proposal,Market Insights,2017,"banking, kotat, bank",02_Proposal
+P101,LayerIV,LayerIV,Technology / Data,USA,Product Research,Survey,"Data, Proposal, Questionnaire, Report",Product Insights,2022,layeriv,"02_Proposal, 03_Questionnaire, 05_Data, 06_Report"
+P102,Le Eco,LeEco,Sustainability,India,Brand Tracking,Survey,Proposal,Brand Tracking Report,2017,"sustainability, eco",02_Proposal
+P103,Learning Matters,Learning Matters,Education / Media,India,Market Research,Survey,"Brief, Proposal",Market Insights,2022,"matters, learning","01_Brief, 02_Proposal"
+P104,Lending Services Study,Undisclosed NBFC,FinTech / Lending,India,Market Research,Survey,Proposal,Market Insights,2017,"lending, services",02_Proposal
+P105,Lenze,Lenze,Industrial Technology / Automation,India,Market Research,Survey,Proposal,Market Insights,2017,lenze,02_Proposal
+P106,Lilly Diabetes,Eli Lilly,Healthcare / Pharma,Canada,Brand Tracking,Survey,"Data, Questionnaire",Brand Tracking Report,2012,"diabetes, lilly","03_Questionnaire, 05_Data"
+P107,Link CXO,Link CXO,Executive Search,India,Market Research,Survey,Report,Market Insights,2018,"link, cxo",01_Proposal
+P108,London and Partners,London & Partners,Travel / Tourism / Economic Development,UK,Customer Experience,Survey,"Brief, Proposal",CX Insights,2016,"london, partners","01_Brief, 02_Proposal"
+P109,Luvit,LuvIt Chocolates,FMCG / Confectionery,India,Brand Tracking,Survey,"Analysis Plan, Data, Proposal, Questionnaire, Report",Brand Tracking Report,2018,luvit,"02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P110,MERZ Canada,Merz Aesthetics,Healthcare / Aesthetics,Canada,Customer Experience,Survey,Questionnaire,CX Insights,2018,"canada, merz",03_Questionnaire
+P111,MERZ USA,Merz Aesthetics,Healthcare / Aesthetics,USA,Customer Experience,Survey,Questionnaire,CX Insights,2014,"merz, usa",03_Questionnaire
+P112,MK131400275_CCS BCAM Study,Undisclosed Pharma,Healthcare / Pharma,Canada,Market Research,Survey,Questionnaire,Market Insights,2014,bcam,03_Questionnaire
+P113,MPL,Mobile Premier League (MPL),Sports / Gaming,India,App Research,Survey,"Proposal, Questionnaire, Report",App Experience Insights,2020,mpl,"02_Proposal, 03_Questionnaire, 06_Report"
+P114,MSI Bottled Water,MSI International,FMCG,USA,Market Research,Survey,Report,Market Insights,2009,"bottled, msi, fmcg",06_Report
+P115,MSI Cleaning Products,MSI International,FMCG / Cleaning Products,USA,Market Research,Survey,Report,Market Insights,2009,"msi, cleaning",06_Report
+P116,MSI Contact Lens Study,MSI International,Healthcare / Pharma,USA,Market Research,Survey,Report,Market Insights,2010,"contact, msi",06_Report
+P117,MSI Cosmeceuticals,MSI International,FMCG / Skincare,USA,Market Research,Survey,Report,Market Insights,2010,"cosmeceuticals, msi",06_Report
+P118,MSI Dry Eye,MSI International,Healthcare / Pharma,USA,Market Research,Survey,Report,Market Insights,2010,"dry, msi, healthcare",06_Report
+P119,MSI Economic Impact Market Segmentation Study,MSI International,Market Research / Economic Research,USA,Market Research,Survey,Report,Market Insights,2011,"msi, economic",06_Report
+P120,MSI Men's Bath and Shower Habits,MSI International,FMCG / Personal Care,USA,Market Research,Survey,Report,Market Insights,2011,"men, msi",
+P121,MSI Post Joint Replacement Surgery,MSI International,Healthcare / Pharma,USA,Market Research,Survey,Report,Market Insights,2009,"post, msi",06_Report
+P122,MSI Women's Hair Color,MSI International,FMCG / Personal Care,USA,Market Research,Survey,Report,Market Insights,2011,"msi, women",06_Report
+P123,MTR - Beverage Drink,MTR Foods,FMCG / Dairy,India,Market Research,Survey,"Proposal, Report",Market Insights,2024,"mtr, fmcg, beverage","02_Proposal, 06_Report"
+P124,Magnify Ventures,Magnify Ventures,Venture Capital,USA,Market Research,Survey,"Analysis Plan, Brief, Proposal, Questionnaire, Report",Market Insights,2018,"magnify, ventures","01_Brief, 02_Proposal, 03_Questionnaire, 04_Analysis Plan, 06_Report"
+P125,Manpower Market Potential in the GCC (NaukriVisa),NaukriVisa,HR / Recruitment / Market Research,GCC,Market Research,Survey,Proposal,Market Insights,2017,"market, manpower",02_Proposal
+P126,Markelytics_AND_Brand Track,Markelytics,Fashion / Retail,India,Brand Tracking,Survey,"Questionnaire, Report",Brand Tracking Report,2017,"track, fashion","03_Questionnaire, 06_Report"
+P127,Maxus Global Tanishq,Maxus Global (GroupM) / Titan (Tanishq),Jewellery / Advertising,India,Market Research,Survey,"Analysis Plan, Proposal, Questionnaire, Report",Market Insights,2016,"maxus, tanishq","02_Proposal, 03_Questionnaire, 04_Analysis Plan, 06_Report"
+P128,McKinsey,McKinsey & Company,Consulting,India,Market Research,Survey,"Analysis Plan, Questionnaire, Report",Market Insights,2018,mckinsey,"03_Questionnaire, 04_AnalysisPlan, 06_Report"
+P129,Media Syndicate Study,Undisclosed Media,Media / Entertainment,USA,Syndicated Study,Survey,"Analysis Plan, Questionnaire, Report",Market Benchmark,2016,"media, syndicate","03_Questionnaire, 04_Analysis Plan, 06_Report"
+P130,Medlife,Medlife,Healthcare / E-commerce,India,Brand Tracking,Survey,"Analysis Plan, Proposal, Questionnaire, Report",Brand Tracking Report,2020,medlife,"02_Proposal, 03_Questionnaire, 04_Analysis Plan, 06_Report"
+P131,Meenakshi Udyog,Meenakshi Udyog,Manufacturing,India,Market Research,Survey,Proposal,Market Insights,2018,"udyog, meenakshi",02_Proposal
+P132,Meesho_IPL,Meesho,E-commerce / Sports Media,USA,Market Research,Survey,"Data, Questionnaire, Report",Market Insights,2021,,"03_Questionnaire, 05_Data, 06_Report"
+P133,Men’s Fertility Risk Factor Awareness,Men’s Fertility Risk Factor Awareness,Healthcare / Reproductive Health,Canada,Customer Experience,Survey,"Data, Questionnaire",CX Insights,2015,"fertility, men","03_Questionnaire, 05_Data"
+P134,Mezavant,Shire Pharmaceuticals,Healthcare / Pharma,India,Brand Tracking,Survey,Questionnaire,Brand Tracking Report,2016,mezavant,03_Questionnaire
+P135,MicroPoll,MicroPoll,Market Research / Technology,India,Customer Experience,Survey,"Analysis Plan, Data, Questionnaire, Report",CX Insights,2015,micropoll,"03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P136,Migraine Study,Undisclosed Pharma,Healthcare / Pharma,India,Market Research,Survey,Questionnaire,Market Insights,2016,"migraine, healthcare",03_Questionnaire
+P137,Mirum,Mirum India,Advertising / Digital,India,Market Research,Survey,Proposal,Market Insights,2017,mirum,02_Proposal
+P138,Mitsui Food Media Brand,Mitsui & Co.,Media / Entertainment,Japan,Brand Study,Survey,"Data, Questionnaire, Report",Brand Insights,2019,"mitsui, food, media","03_Questionnaire, 05_Data, 06_Report"
+P139,Mitsui Media Study,Mitsui & Co.,Media / Entertainment,Japan,Brand Study,Survey,"Analysis Plan, Data, Proposal, Questionnaire, Report",Brand Insights,2019,"mitsui, media","02_Proposal, 03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P140,Mitsui Orgfarm,Mitsui & Co.,Agriculture,Japan,Customer Experience,Survey,"Proposal, Questionnaire",CX Insights,2020,"mitsui, orgfarm","02_Proposal, 03_Questionnaire"
+P141,Muthoot,Muthoot Finance,Gold Finance / NBFC,USA,Brand Tracking,Survey,"Brief, Proposal",Brand Tracking Report,2022,muthoot,"01_Brief, 02_Proposal"
+P142,Mycofix,DSM-Firmenich,Agriculture / Animal Health / Nutrition,Global,Market Research,Survey,Proposal,Market Insights,2023,mycofix,02_Proposal
+P143,Myntra - All About You Study,Myntra,Fashion / Retail,India,Market Research,Survey,"Analysis Plan, Brief, Data, Proposal, Report",Market Insights,2016,"fashion, all, myntra","01_Brief, 02_Proposal, 04_AnalysisPlan, 05_Data, 06_Report"
+P144,Myntra - Try On Delivery,Myntra,Fashion / Retail,India,Customer Experience,Survey,"Analysis Plan, Data, Proposal, Questionnaire, Report",CX Insights,2017,"fashion, try, myntra","02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P145,Myntra App Study,Myntra,Fashion / Retail,India,Market Research,Survey,Questionnaire,Market Insights,2018,"fashion, myntra, app",03_Questionnaire
+P146,Myntra Category Driver Study,Myntra,Fashion / Retail,India,Market Research,Survey,"Proposal, Questionnaire, Report",Market Insights,2019,"fashion, category, myntra","02_Proposal, 03_Questionnaire, 06_Report"
+P147,Myntra Category Track 2019,Myntra,Fashion / Retail,India,Market Research,Survey,"Analysis Plan, Questionnaire, Report",Market Insights,2019,"fashion, category, myntra","03_Questionnaire, 04_Analysis Plan, 06_Report"
+P148,Myntra Category Understanding,Myntra,Fashion / Retail,India,Market Research,Survey,"Analysis Plan, Questionnaire, Report",Market Insights,2019,"fashion, category, myntra","03_Questionnaire, 04_Analysis Plan, 06_Report"
+P149,Myntra Fashion Upgrade_Name testing,Myntra,Fashion / Retail,India,Market Research,Survey,Questionnaire,Market Insights,2018,"fashion, myntra",03_Questionnaire
+P150,Myntra MCB,Myntra,Fashion / Retail,India,Brand Tracking,Survey,Questionnaire,Brand Tracking Report,2017,"fashion, mcb, myntra",03_Questionnaire
+P151,Myntra MFB,Myntra,Fashion / Retail,India,Brand Tracking,Survey,"Analysis Plan, Brief, Proposal, Questionnaire, Report",Brand Tracking Report,2017,"mfb, fashion, myntra","01_Brief, 02_Proposal, 03_Questionnaire, 04_Analysis Plan, 06_Report"
+P152,Myntra Teen Research,Myntra,Fashion / Retail,India,Market Research,Survey,"Data, Proposal, Questionnaire, Report",Market Insights,2017,"fashion, myntra, teen","02_Proposal, 03_Questionnaire, 04_AnaylsisPlan, 05_Data, 06_Report"
+P153,Myntra_Personal Care Brand Track,Myntra,Fashion / E-commerce / Personal Care,India,Brand Tracking,Survey,Questionnaire,Brand Tracking Report,2017,"care, brand",03_Questionnaire
+P154,NPS study for CRISIL,CRISIL,Financial Research / Pension,India,Customer Experience,Survey,Proposal,CX Insights,2019,"nps, crisil",02_Proposal
+P155,NTPC EDMC WTE PROJECT,NTPC / EDMC,Energy / Waste to Energy,India,Market Research,Survey,Proposal,Market Insights,2019,"edmc, ntpc",02_Proposal
+P156,NaukriVisa,NaukriVisa (InfoEdge),Travel / Immigration,India,Customer Experience,Survey,Proposal,CX Insights,2025,naukrivisa,02_Proposal
+P157,Navabharat Mrs Right Cooking Oil,Navabharat,FMCG / Food,India,Packaging Test,Survey,"Questionnaire, Report",Packaging Evaluation,2020,"navabharat, mrs","03_Questionnaire, 06_Report"
+P158,NaviTechnologies_InsuranceStudy,Navi Technologies,Insurance / FinTech,India,Consumer Research,Survey,"Data, Proposal",Consumer Insights,2020,,"02_Proposal, 05_Data"
+P159,Nephrology,Undisclosed Pharma,Healthcare / Pharma,India,Market Research,Survey,Questionnaire,Market Insights,2017,nephrology,03_Questionnaire
+P160,New Year's Eve,Undisclosed,Hospitality / Events,India,Market Research,Survey,"Analysis Plan, Data, Questionnaire, Report",Market Insights,2017,"year, new","03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P161,New travel app in Singapore,Undisclosed,Technology,Singapore,Market Research,Survey,Proposal,Market Insights,2019,"technology, travel, new",02_Proposal
+P162,Ngee Ann’s polytechnic,Ngee Ann’s polytechnic,Education,Singapore,Market Research,Survey,Proposal,Market Insights,2018,"ngee, ann",02_Proposal
+P163,Nissin,Nissin Foods,FMCG / Food,India,Product Research,Survey,"Analysis Plan, Brief, Data, Proposal, Questionnaire, Report",Product Insights,2017,nissin,"01_Brief, 02_Proposal, 03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P164,Novartis Study,Novartis,Healthcare / Pharma,India,Customer Experience,Survey,"Data, Questionnaire",CX Insights,2012,novartis,"03_Questionnaire, 05_Data"
+P165,Nycomed Cancer Patient Survey,Nycomed (Takeda),Healthcare / Pharma,India,Medical Research,Survey,Questionnaire,Medical Insights,2011,"nycomed, healthcare, cancer",03_Questionnaire
+P166,Nykaa,Nykaa,Beauty / E-commerce,UK,Market Research,Survey,Proposal,Market Insights,2021,nykaa,02_Proposal
+P167,OTC,Undisclosed OTC Pharma,Healthcare / Pharma / OTC,India,Syndicated Study,Survey,"Analysis Plan, Data, Questionnaire, Report",Market Benchmark,2016,otc,"03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P168,Omnicom_Water Heaters,Omnicom Media Group,Advertising / Consumer Electronics,India,Market Research,Survey,Proposal,Market Insights,2017,heaters,02_Proposal
+P169,Oncology,Undisclosed Pharma,Healthcare / Pharma,USA,Customer Experience,Survey,"Data, Questionnaire",CX Insights,2022,oncology,"03_Questionnaire, 05_Data"
+P170,OnePlus,OnePlus (BBK Electronics),Consumer Electronics,China,Customer Experience,Survey + IDIs,"Analysis Plan, Data, Proposal, Questionnaire, Report",CX Insights,2018,oneplus,"02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P171,Ontario Smokers study,Undisclosed,Healthcare / Public Health,Canada,Market Research,Survey,Questionnaire,Market Insights,2013,"ontario, smokers",03_Questionnaire
+P172,Opportunity in Indian Fragrance Industry,Undisclosed,FMCG / Fragrance,India,Market Research,Survey,Report,Market Insights,2013,"opportunity, indian",06_Report
+P173,Orencia U&A Study,Bristol Myers Squibb,Healthcare / Pharma,Canada,Usage & Attitude,Survey,Questionnaire,Tracking Study,2013,orencia,03_Questionnaire
+P174,Osmolyte Baby Spa,Osmolyte,FMCG / Baby Care,India,Market Research,Survey,Proposal,Market Insights,2018,"osmolyte, baby",02_Proposal
+P175,Patanjali,Patanjali Ayurved,FMCG,India,Market Research,Survey,Proposal,Market Insights,2017,patanjali,02_Proposal
+P176,Perfios,Perfios,Technology,India,Customer Experience,Survey,"Brief, Proposal",CX Insights,2020,"technology, perfios","01_Brief, 02_Proposal"
+P177,PharmEasy,PharmEasy (API Holdings),Healthcare / E-commerce,India,Brand Tracking,Survey,Proposal,Brand Tracking Report,2019,pharmeasy,02_Proposal
+P178,Pharmaceuticals Industry,Undisclosed Pharma,Healthcare / Pharma,India,Market Research,Survey,Proposal,Market Insights,2017,"industry, pharmaceuticals",02_Proposal
+P179,PhonePe,PhonePe,FinTech / Payments,India,Product Research,Survey,"Brief, Data, Proposal, Questionnaire, Report",Product Insights,2019,phonepe,"01_Brief, 02_Proposal, 03_Questionnaire, 04_AnaylsisPlan, 05_Data, 06_Report"
+P180,Photographer Study,Undisclosed,Technology / Media,India,Market Research,Survey,Questionnaire,Market Insights,2017,photographer,03_Questionnaire
+P181,Pidilite,Pidilite Industries,Adhesives / Industrial Chemicals,India,Market Research,Survey,Proposal,Market Insights,2024,pidilite,02_Proposal
+P182,Practo,Practo,Healthcare / Technology,India,Market Research,Survey,"Data, Proposal",Market Insights,2021,practo,"02_Proposal, 05_Data"
+P183,Pre UA Among Non-AAP Users,Undisclosed,Technology,Canada,Market Research,Survey,Questionnaire,Market Insights,2013,"among, pre",03_Questionnaire
+P184,Prestige Group,Prestige Estates Projects,Real Estate,India,Customer Experience,Survey,"Proposal, Questionnaire",CX Insights,2019,"prestige, group","02_Proposal, 03_Questionnaire"
+P185,Prexo (Flipkart),Flipkart (Prexo),E-commerce,India,Market Research,Survey,"Data, Report",Market Insights,2016,"e-commerce, prexo, flipkart","05_Data, 06_Report"
+P186,Prime Lenses,Undisclosed,Photography / Technology,India,Customer Experience,Survey,"Proposal, Questionnaire",CX Insights,2017,"lenses, prime","02_Proposal, 03_Questionnaire"
+P187,Printers Mysore,Undisclosed,Printing / Technology,India,Market Research,Survey,Proposal,Market Insights,2015,"printers, mysore",02_Proposal
+P188,Private Credit Potential Market,Undisclosed,Financial Services,India,Market Research,Survey,Proposal,Market Insights,2024,"private, credit",02_Proposal
+P189,Propnex Real Estate,PropNex Realty,Real Estate,Singapore,Market Research,Survey,Proposal,Market Insights,2019,"real estate, propnex, real",02_Proposal
+P190,Psoriasis Patient Satisfaction Research,Undisclosed Pharma,Healthcare / Pharma,India,Medical Research,Survey,Questionnaire,Medical Insights,2016,"patient, healthcare, psoriasis",03_Questionnaire
+P191,Psoriasis Study,Undisclosed Pharma,Healthcare / Pharma,India,Market Research,Survey,Questionnaire,Market Insights,2011,psoriasis,03_Questionnaire
+P192,Publicis Etisalat,Publicis Media / Etisalat,Advertising / Telecom,UAE,Customer Experience,Survey,"Analysis Plan, Questionnaire, Report",CX Insights,2022,"publicis, etisalat","03_Questionnaire, 04_Analysis Plan, 06_Report"
+P193,Publicis Media Abu Dhabi Tourism,Publicis Media / Abu Dhabi Tourism,Media / Entertainment,UAE,Customer Experience,Survey,"Data, Proposal",CX Insights,2015,"publicis, media","02_Proposal, 05_Data"
+P194,Publicis Media BMW,Publicis Media / BMW,Media / Entertainment,UAE,Market Research,Survey,"Proposal, Questionnaire, Report",Market Insights,2020,"publicis, media","02_Proposal, 03_Questionnaire, 06_Report"
+P195,Publicis Saudia Airlines,Publicis Media / Saudia Airlines,Advertising / Aviation,Saudi Arabia,Market Research,Survey,"Brief, Questionnaire",Market Insights,2022,"publicis, saudia","01_Brief, 03_Questionnaire"
+P196,Purti,Purti Group,FMCG / Food,India,Market Research,Survey,Proposal,Market Insights,2019,purti,02_Proposal
+P197,Qureka Skool,Qureka,EdTech / Gaming,India,Market Research,Survey,"Brief, Proposal",Market Insights,2019,"qureka, skool","01_Brief, 02_Proposal"
+P198,RE Study Initiation - 7864 - CARP Member Pharmacy Survey,CARP,Healthcare / Pharmacy / Seniors,Canada,Customer Experience,Survey,Questionnaire,CX Insights,2014,"carp, initiation",03_Questionnaire
+P199,Red Gel Grease,Undisclosed,Industrial / Lubricants,India,Market Research,Survey,Report,Market Insights,2017,"gel, red",02-Proposal
+P200,Red Rhino,Red Rhino,Media / Events,India,Market Research,Survey,Proposal,Market Insights,2019,"red, rhino",02_Proposal
+P201,RedCoach,RedCoach,Transport,India,Customer Experience,Survey,"Proposal, Questionnaire",CX Insights,2022,redcoach,"02_Proposal, 03_Questionnaire"
+P202,Reliance Petroleum,Reliance Industries,Energy / Petroleum,India,Market Research,Survey,"Brief, Proposal",Market Insights,2017,"reliance, petroleum","01_Brief, 02_Proposal"
+P203,Restaurant Opening,Undisclosed,Food & Beverage / Hospitality,India,Market Research,Survey,Report,Market Insights,2014,"restaurant, opening",01_Proposal
+P204,Rethink Breast Reconstruction Study,Undisclosed Pharma,Healthcare / Pharma,USA,Market Research,Survey,Questionnaire,Market Insights,2014,"rethink, breast",03_Questionnaire
+P205,Rice Eating Habits,Undisclosed FMCG,FMCG / Food,India,Market Research,Survey,Proposal,Market Insights,2017,"rice, eating",02_Proposal
+P206,Roadster,Myntra (Roadster),Technology,India,Market Research,Survey,"Analysis Plan, Data, Proposal, Questionnaire, Report",Market Insights,2016,"roadster, technology","02_Proposal, 03_Questionnaire, 04_AnalysisPlan, 05_Data, 06_Report"
+P207,Romo Demand Study,Amgen,Healthcare / Pharma,Canada,Demand Study,Survey,Questionnaire,Demand Forecast,2016,"demand, healthcare, romo",03_Questionnaire
+P208,Royal Enfield,Royal Enfield (Eicher Motors),Automotive / Two-Wheeler,India,Brand Tracking,Survey,Proposal,Brand Tracking Report,2017,"royal, enfield",02_Proposal
+P209,Rummy Circle,Play Games24x7 (Rummy Circle),Gaming / Entertainment,India,Market Research,Survey,Proposal,Market Insights,2016,"rummy, circle",02_Proposal
+P210,SA Pharma,SA Pharma,Healthcare / Pharma,India,Product Research,Survey,"Brief, Proposal",Product Insights,2017,"pharma, healthcare","01_Brief, 02_Proposal"
+P211,SBD Auto,Stanley Black & Decker (Automotive),Automotive / Tools,India,Market Research,Survey,"Data, Questionnaire, Report",Market Insights,2017,"sbd, auto","03_Questionnaire, 05_Data, 06_Report"
+P212,SF Express,SF Express,Logistics,China,Market Research,Survey,Proposal,Market Insights,2019,express,02_Proposal
+P213,SGS - CSAT Study,SGS Group,Testing / Certification,India,Customer Experience,Survey,Proposal,CX Insights,2017,"sgs, csat",02_Proposal
+P214,SGS - Cosmetic brand,SGS Group,Testing / Certification,India,Market Research,Survey,Proposal,Market Insights,2016,"cosmetic, sgs",02_Proposal
+P215,SGS e waste management,SGS Group,Testing / Certification / Sustainability,India,Market Research,Survey,Proposal,Market Insights,2020,"waste, sgs",02_Proposal
+P216,SKOPOS,SKOPOS,Market Research,Germany,Customer Experience,Survey,"Brief, Proposal",CX Insights,2019,skopos,"01_Brief, 02_Proposal"
+P217,SNP,SNP,Technology,USA,Customer Experience,Survey,"Questionnaire, Report",CX Insights,2017,snp,"03_Questionnaire, 06_Report"
+P218,SOLVENT CEMENT MARKET IN INDIA,Undisclosed,Industrial / Adhesives,India,Market Research,Survey,Proposal,Market Insights,2023,"cement, solvent",02_Proposal
+P219,SPR,SPR,Real Estate,India,Customer Experience,Survey,"Brief, Proposal, Questionnaire",CX Insights,2017,"real estate, spr","01_Brief, 02_Proposal, 03_Questionnaire"
+P220,SSR,SSR,Market Research,India,Market Research,Survey,Proposal,Market Insights,2024,ssr,02_Proposal
+P221,STR Portfolio,STR (CoStar Group),Hospitality / Market Research,USA,Customer Experience,Survey,Questionnaire,CX Insights,2013,"str, portfolio","03_Questionnaire, 04_Data"
+P222,Savsol Lubricants,Savsol,Industrial / Lubricants,India,Market Research,Survey,Proposal,Market Insights,2017,"lubricants, savsol",02_Proposal
+P223,ShadowFax,Shadowfax Technologies,Logistics / Delivery,India,Market Research,Survey,Brief,Market Insights,2019,shadowfax,01_Brief
+P224,Shivalika Rugs,Shivalika Rugs,Textiles / Home Furnishing,India,Customer Experience,Survey,Questionnaire,CX Insights,2021,"shivalika, rugs",03_Questionnaire
+P225,Shoppers Drug (Flu Screener),Shoppers Drug Mart,Healthcare / Pharma,Canada,Consumer Research,Survey,Questionnaire,Consumer Insights,2014,"shoppers, drug, healthcare",03_Questionnaire
+P226,Smartnation,Smart Nation Singapore,Advertising / Marketing,Singapore,Market Research,Survey,Brief,Market Insights,2014,"smartnation, advertising",01_Brief
+P227,Snapdeal - Freecharge Tracker,Snapdeal / Freecharge,E-commerce / FinTech,India,Brand Tracking,Survey,"Analysis Plan, Brief, Data, Proposal, Questionnaire, Report",Brand Tracking Report,2016,"snapdeal, freecharge","01_Brief, 02_Proposal, 03_Questionnaire, 04_Analysis plan, 05_Data, 06_Report"
+P228,Snapdeal Claim Research,Snapdeal,E-commerce / Retail,India,Market Research,Survey,"Analysis Plan, Proposal, Questionnaire, Report",Market Insights,2011,"snapdeal, claim","02_Proposal, 03_Questionnaire, 04_Analysis Plan, 06_Report"
+P229,Sony,Sony India,Media / Consumer Electronics,India,Brand Study,Survey,"Questionnaire, Report",Brand Insights,2016,sony,"03_Questionnaire, 06_Report"
+P230,Source Code Software Market Assessment,Undisclosed Tech,Technology,UK,Market Research,Survey,Proposal,Market Insights,2024,"source, code, technology",02_Proposal
+P231,South India Bank,South Indian Bank,Banking / Financial Services,India,Customer Experience,Survey,Proposal,CX Insights,2017,"south, banking, bank",02_Proposal
+P232,Sportswear,Undisclosed Sportswear Brand,Fashion / Sportswear,India,Customer Experience,Survey,"Brief, Data, Questionnaire, Report",CX Insights,2016,sportswear,"01_Brief, 03_Questionnaire, 05_Data, 06_Report"
+P233,Sprycel ATU Tracker,Bristol Myers Squibb,Healthcare / Pharma,Canada,Brand Tracking,Survey,Questionnaire,Brand Tracking Report,2014,"sprycel, atu",03_Questionnaire
+P234,StanzaLiving,Stanza Living,Real Estate / Co-living,India,Market Research,Survey,Proposal,Market Insights,2018,stanzaliving,02_Proposal
+P235,Star Bharat,Star India (Disney+Hotstar),Media / Entertainment,India,Market Research,Survey,"Data, Proposal, Questionnaire, Report",Market Insights,2017,"star, bharat","02_Proposal, 03_Questionnaire, 06_Report"
+P236,Star India,Star India (Disney+Hotstar),Media / Entertainment,India,Brand Tracking,Survey,"Brief, Proposal, Questionnaire",Brand Tracking Report,2017,star,"01_Brief, 02_Proposal, 03_Questionnaire"
+P237,Star India_CATI,Star India (Disney+Hotstar),Media / Entertainment,India,Market Research,Survey,"Analysis Plan, Proposal, Questionnaire",Market Insights,2017,star,"02_Proposal, 03_Questionnaire, 04_Analysis Plan"
+P238,Star Sports First,Star India (Disney+Hotstar),Media / Sports,India,Brand Tracking,Survey,"Data, Proposal, Questionnaire, Report",Brand Tracking Report,2017,"star, sports","02_Proposal, 03_Questionnaire, 05_Data, 06_Report"
+P239,Star Sports Kannada,Star India (Disney+Hotstar),Media / Sports,India,Brand Tracking,Survey,"Brief, Proposal",Brand Tracking Report,2017,"star, sports","01_Brief, 02_Proposal"
+P240,Stryker Ortho Study China,Stryker Corporation,Healthcare / Medical Devices,China,Medical Research,Survey,"Analysis Plan, Data, Questionnaire, Report",Medical Insights,2020,"stryker, ortho","03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P241,Stryker_Smart_Healthcare,Stryker Corporation,Healthcare / Medical Devices,Global,Market Research,Survey,Proposal,Market Insights,2022,,02_Proposal
+P242,Sun Pharma,Sun Pharmaceutical Industries,Healthcare / Pharma,India,Market Research,Survey,Report,Market Insights,2022,"pharma, sun, healthcare",
+P243,Supermarket Study,Undisclosed Retail,Retail / FMCG,India,Market Research,Survey,Proposal,Market Insights,2016,supermarket,02_Proposal
+P244,Swiggy,Swiggy (Bundl Technologies),Food Tech / Delivery,India,Market Research,Survey,"Analysis Plan, Data, Proposal, Questionnaire, Report",Market Insights,2022,swiggy,"02_Proposal, 03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P245,Syndicated Research Digital Health,Undisclosed,Healthcare / Technology,India,Syndicated Study,Survey,Questionnaire,Market Benchmark,2021,"syndicated, digital",03_Questionnaire
+P246,Synergy Consultants,Synergy Consultants,Consulting,India,App Research,Survey,Proposal,App Experience Insights,2017,"consultants, synergy",02_Proposal
+P247,TATA Motors,Tata Motors,Automotive,India,Customer Experience,Survey,"Brief, Proposal",CX Insights,2017,"tata, motors","01_Brief, 02_Proposal"
+P248,THE PET STORE’S,THE PET STORE’S,Pet Care / Retail,India,Market Research,Survey,Proposal,Market Insights,2023,"pet, store",02_Proposal
+P249,TURANTH SURAKSHA INSURANCE WEB AGGREGATOR PRIVATE LIMITED,Turanth Suraksha Insurance,Insurance,India,Customer Experience,Survey,"Analysis Plan, Brief, Data, Proposal, Questionnaire, Report",CX Insights,2021,"insurance, turanth, suraksha","01_Brief, 02_Proposal, 03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P250,TVS,TVS Motor Company,Automotive / Two-Wheeler,India,Brand Tracking,Survey,"Brief, Proposal",Brand Tracking Report,2017,tvs,"01_Brief, 02_Proposal"
+P251,Telecom,Undisclosed Telecom,Telecom,India,Customer Experience,Survey,"Analysis Plan, Data, Questionnaire, Report",CX Insights,2016,telecom,"03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P252,The British Council,British Council,Education / Cultural Exchange,UK,Product Research,Survey,Proposal,Product Insights,2019,"british, council",02_Proposal
+P253,The Fisherman (Sea Food),The Fisherman,FMCG / Food,India,Market Research,Survey,Report,Market Insights,2018,"sea, fisherman",01_Proposal
+P254,The Idea Factory,The Idea Factory,Consulting / Advertising,India,Customer Experience,Survey,Proposal,CX Insights,2020,"factory, idea",02_Proposal
+P255,The Souled Store,The Souled Store,Fashion / Retail,India,Market Research,Survey,Proposal,Market Insights,2019,"store, souled",02_Proposal
+P256,Think Labs,Think Labs,Education / Technology,India,Market Research,Survey,Proposal,Market Insights,2018,"think, labs",02_Proposal
+P257,Titan,Titan Company (Tata),Jewellery / Watches,India,Market Research,Survey,Proposal,Market Insights,2019,titan,02_Proposal
+P258,Torrent Industries,Torrent Industries,FMCG,India,Market Research,Survey,Proposal,Market Insights,2017,"industries, torrent, fmcg",02_Proposal
+P259,Toyota,Toyota India,Automotive,USA,Customer Experience,Survey,"Questionnaire, Report",CX Insights,2016,toyota,"03_Questionnaire, 06_Report"
+P260,Trauma and Extremity Market,Undisclosed Medical Devices,Healthcare / Medical Devices,India,Customer Experience,Survey,"Data, Report",CX Insights,2021,"trauma, extremity","05_Data, 06_Report"
+P261,Travel Research,Undisclosed Travel,Travel / Tourism,India,Customer Experience,Survey,"Analysis Plan, Questionnaire, Report",CX Insights,2017,travel,"03_Questionnaire, 04_Analysis Plan, 06_Report"
+P262,Travelyaari,Travelyaari,Travel / Bus Transport,India,Market Research,Survey,Proposal,Market Insights,2015,travelyaari,02_Proposal
+P263,Treatment for Acidity,Undisclosed Pharma,Healthcare / Pharma,India,Medical Research,Survey,"Analysis Plan, Data, Questionnaire, Report",Medical Insights,2021,"acidity, healthcare, treatment","03_Questionnaire, 04_Analysis Plan, 05_Data, 06_Report"
+P264,Treatment for Nasal Congestion,Undisclosed Pharma,Healthcare / Pharma,India,Medical Research,Survey,"Analysis Plan, Data, Questionnaire, Report",Medical Insights,2021,"nasal, healthcare, treatment","03_Questionnaire, 04_Analysis, 05_Data, 06_Reports"
+P265,Tylenol GP,Johnson & Johnson (Tylenol),Healthcare / Pharma,India,Brand Tracking,Survey,Questionnaire,Brand Tracking Report,2013,tylenol,03_Questionnaire
+P266,UB,United Breweries (Kingfisher),FMCG / Beverages,India,Market Research,Survey,Proposal,Market Insights,2022,,02_Proposal
+P267,USAGM,U.S. Agency for Global Media,Media / Government Broadcasting,USA,Market Research,Survey,Proposal,Market Insights,2018,usagm,02_Proposal
+P268,Ujjivan Small Finance Bank,Ujjivan Small Finance Bank,Banking / Financial Services,Australia,Market Research,Survey,Proposal,Market Insights,2021,"small, ujjivan, banking",02_Proposal
+P269,Ulcerative_Colitis_ATU_Study_SRI,Undisclosed Pharma,Healthcare / Pharma,Canada,Customer Experience,Survey,"Analysis Plan, Brief, Questionnaire",CX Insights,2013,,"01_Brief, 03_Questionnaire, 04_AnalysisPlan"
+P270,Universam,Universam,Technology / E-commerce,India,Market Research,Survey,Proposal,Market Insights,2015,universam,02_Proposal
+P271,Unlimited Fashion,Amazon (Unlimited Fashion),Fashion / Retail,India,Market Research,Survey,Proposal,Market Insights,2018,"unlimited, fashion",02_Proposal
+P272,Vaccine Panacea Biotec,Panacea Biotec,Healthcare / Pharma,India,Market Research,Survey,Proposal,Market Insights,2021,"panacea, vaccine",02_Proposal
+P273,Vahdam,Vahdam India,FMCG / Beverages,USA,Market Research,Survey,"Analysis Plan, Proposal, Questionnaire, Report",Market Insights,2021,vahdam,"02_Proposal, 03_Questionnaire, 04_Analysis Plan, 06_Report"
+P274,ValueMax Group Limited,ValueMax Group,Financial Services / Jewellery / Pawnbroking,Singapore,Market Research,Survey,Proposal,Market Insights,2018,"valuemax, group",02_Proposal
+P275,VasmolHairOil,Vasmol (Hygienic Research),FMCG / Hair Care,India,Market Research,Survey,Proposal,Market Insights,2019,vasmolhairoil,02_Proposal
+P276,Vatsana,Vatsana Technologies,Market Research / Technology,India,Market Research,Survey,Proposal,Market Insights,2019,vatsana,02_Proposals
+P277,VelocityMR_USPL_IPL Study,VelocityMR / USPL,Sports / Market Research,India,Market Research,Survey,"Analysis Plan, Proposal, Questionnaire, Report",Market Insights,2019,,"02_Proposal, 03_Questionnaire, 04_Analysis Plan, 06_Report"
+P278,Viacom18,Viacom18 Media,Media / Entertainment,India,Customer Experience,Survey,"Brief, Questionnaire",CX Insights,2019,,"01_Brief, 03_Questionnaire"
+P279,WPL,BCCI (Women's Premier League),Sports / Media,India,Customer Experience,Survey,"Analysis Plan, Questionnaire, Report",CX Insights,2025,wpl,"03_Questionnaire, 04_Analysis Plan, 06_Report"
+P280,Way Cool,Way Cool Foods,Food & Beverage,India,Customer Experience,Survey,"Brief, Proposal, Questionnaire, Report",CX Insights,2020,"cool, way","01_Brief, 02_Proposal, 03_Questionnaire, 06_Report"
+P281,Weld-On,IPS Corporation (Weld-On),Industrial / Chemicals,USA,Market Research,Survey,Proposal,Market Insights,2024,weld,02_Proposal
+P282,Western Union,Western Union,Financial Services / Remittance,India,Ad Testing,Survey,Proposal,Ad Testing Results,2019,"western, union",02_Proposal
+P283,William Pen,William Penn,Luxury / Stationery / Retail,India,Market Research,Survey,Proposal,Market Insights,2019,"pen, william",02_Proposal
+P284,Wine - Singapore,Undisclosed,FMCG / Beverages / Alcohol,Singapore,Market Research,Survey,Proposal,Market Insights,2016,"wine, singapore",02_Proposal
+P285,Women's Hair Appliances,Undisclosed,Consumer Electronics / Beauty,USA,Customer Experience,Survey,"Data, Questionnaire",CX Insights,2016,"women, hair","03_Questionnaire, 05_Data"
+P286,Wonderla,Wonderla Holidays,Hospitality / Entertainment,India,Customer Experience,Survey,"Brief, Data, Report",CX Insights,2018,wonderla,"01_Brief, 05_Data, 06_Report"
+P287,Wood Coating,Undisclosed,Paints / Industrial,India,Market Research,Survey,"Proposal, Questionnaire",Market Insights,2020,"wood, coating","02_Proposal, 03_Questionnaire"
+P288,Yazaki India Private Limited,Yazaki India,Automotive Components,India,Market Research,Survey,Proposal,Market Insights,2024,"private, yazaki",02_Proposal
+P289,Yularatech,Yularatech,Technology,USA,Market Research,Survey,Proposal,Market Insights,2017,yularatech,02_Proposal
+P290,ZenSciences_Corporate Reputation Study_India,ZenSciences,Research / Consulting,India,Customer Experience,Survey,"Proposal, Questionnaire, Report",CX Insights,2019,reputation,"02_Proposal, 03_Questionnaire, 06_Report"
+P291,ZenSciences_Corporate Reputation Study_NSEIT,NSEIT / ZenSciences,Technology / Research,India,Customer Experience,Survey,"Questionnaire, Report",CX Insights,2022,reputation,"03_Questionnaire, 06_Report"
+P292,ZenSciences_Corporate Reputation Study_US,ZenSciences,Research / Consulting,USA,Customer Experience,Survey,"Proposal, Questionnaire, Report",CX Insights,2020,reputation,"02_Proposal, 03_Questionnaire, 06_Report"
+P293,Zenivia,Zenivia,Technology,India,Market Research,Survey,Proposal,Market Insights,2015,zenivia,02_Proposal
+P294,Zolve Tsquare,Zolve,FinTech / Banking,USA,Market Research,Survey,"Analysis Plan, Proposal, Report",Market Insights,2021,"zolve, tsquare","02_Proposal, 04_Analysis Plan, 06_Report"
+P295,Zostavax Physicians 2015,Merck (MSD),Healthcare / Pharma,Canada,Brand Tracking,Survey,"Data, Questionnaire",Brand Tracking Report,2015,"physicians, zostavax","03_Questionnaire, 05_Data"
+P296,Zydus,Zydus Lifesciences,Healthcare / Pharma,India,Brand Study,Survey + IDIs,"Data, Proposal, Questionnaire, Report",Brand Insights,2022,zydus,"02_Proposal, 03_Questionnaire, 05_Data, 06_Report"
+P297,Zytiga Stories Quant_MO16R00220,Janssen (J&J),Healthcare / Pharma,Canada,Customer Experience,Survey,"Questionnaire, Report",CX Insights,2016,"zytiga, stories","03_Questionnaire, 06_Report"

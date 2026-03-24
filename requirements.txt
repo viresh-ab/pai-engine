@@ -1,0 +1,17 @@
+flask
+flask-cors
+python-dotenv
+langchain
+langchain-community
+langchain-openai
+langchain-core
+langchain-text-splitters
+chromadb
+sentence-transformers
+openai
+pypdf
+python-docx
+python-pptx
+openpyxl
+pyngrok
+ngrok
