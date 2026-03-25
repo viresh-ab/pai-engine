@@ -439,6 +439,45 @@ def format_project_rows(rows: list) -> str:
     return "\n".join(lines)
 
 
+def _parse_query_filters(query: str) -> dict:
+    import re as _re
+    q = query.lower()
+    year_match = _re.search(r"\b(19\d{2}|20\d{2})\b", q)
+    year = int(year_match.group(1)) if year_match else None
+
+    country = None
+    known_countries = sorted(
+        {str(r.get("country", "")).strip().lower() for r in ALL_META_ROWS if str(r.get("country", "")).strip()},
+        key=len,
+        reverse=True,
+    )
+    for c in known_countries:
+        if c and c in q:
+            country = c
+            break
+
+    industry_rows = detect_industries_in_query(query)
+    industry_ids = {r.get("project_id", "") for r in industry_rows}
+
+    return {
+        "year": year,
+        "country": country,
+        "industry_rows": industry_rows,
+        "industry_ids": industry_ids,
+    }
+
+
+def _apply_metadata_filters(rows: list, year=None, country=None, industry_ids=None) -> list:
+    filtered = rows
+    if year is not None:
+        filtered = [r for r in filtered if str(r.get("year", "")).strip() == str(year)]
+    if country:
+        filtered = [r for r in filtered if country in str(r.get("country", "")).lower()]
+    if industry_ids:
+        filtered = [r for r in filtered if r.get("project_id", "") in industry_ids]
+    return filtered
+
+
 def get_llm():
     return ChatOpenAI(model="gpt-4o-mini", temperature=0, api_key=OPENAI_KEY)
 
@@ -744,6 +783,56 @@ def chat():
             last_ai = history[-2]["content"]
 
     # ══════════════════════════════════════════════════════════════════════
+    # HARD INTERCEPT — Combined metadata filters (sector/country/year combos)
+    # Handles:
+    # - sector + year
+    # - country + year
+    # - sector + country
+    # - sector + country + year
+    # with deterministic yes/no, count, and study list.
+    # ══════════════════════════════════════════════════════════════════════
+    _filters = _parse_query_filters(query)
+    _has_year = _filters["year"] is not None
+    _has_country = bool(_filters["country"])
+    _has_sector = bool(_filters["industry_ids"])
+    _combo_hits = sum([_has_year, _has_country, _has_sector])
+
+    _combo_triggers = [
+        "have we done", "did we do", "projects in", "studies in", "work in",
+        "show", "list", "count", "how many", "overview", "brief", "summary",
+    ]
+    if _combo_hits >= 2 and any(t in q for t in _combo_triggers):
+        combo_rows = _apply_metadata_filters(
+            ALL_META_ROWS,
+            year=_filters["year"],
+            country=_filters["country"],
+            industry_ids=_filters["industry_ids"],
+        )
+        if combo_rows:
+            rows_text = format_project_rows(combo_rows)
+            parts = []
+            if _has_sector:
+                parts.append("sector")
+            if _has_country:
+                parts.append(_filters["country"].title())
+            if _has_year:
+                parts.append(str(_filters["year"]))
+            filter_label = ", ".join(parts)
+            return jsonify({
+                "answer": (
+                    f"Yes — we have done projects for this filter (**{filter_label}**).\n\n"
+                    f"**Count:** {len(combo_rows)} project(s)\n\n"
+                    f"**Study list:**\n{rows_text}\n\n"
+                    f"Ask for an *overview* if you want a fuller write-up for each project."
+                ),
+                "sources": []
+            })
+        return jsonify({
+            "answer": "No — we don't have matching projects for the requested sector/country/year combination.",
+            "sources": []
+        })
+
+    # ══════════════════════════════════════════════════════════════════════
     # HARD INTERCEPT — "Unique or total?" clarification queries
     # e.g. "275 clients are unique or total?", "all these clients are unique?"
     # These match none of the routers and fall to RAG, which attaches
@@ -883,7 +972,22 @@ def chat():
                 "answer": f"The sample size for **{_sp}** is not explicitly documented in the archive files.",
                 "sources": []
             })
-
+        asks_methodology = any(k in q for k in ["methodology", "method", "approach"])
+        asks_findings = any(k in q for k in ["key finding", "findings", "insight", "insights"])
+        if asks_methodology or asks_findings:
+            _meta = META_BY_PROJECT.get(normalise(_sp), {})
+            _methodology = _meta.get("methodology", "").strip()
+            _lines = [f"**Project:** {_sp}"]
+            if _found:
+                _u = sorted(set(_found))
+                _lines.append(f"**Sample size:** {', '.join(str(s) for s in _u)} respondents")
+            else:
+                _lines.append("**Sample size:** Not explicitly documented in the archive files.")
+            if asks_methodology:
+                _lines.append(f"**Methodology:** {_methodology if _methodology else 'Not available in metadata.'}")
+            if asks_findings:
+                _lines.append(f"**Key findings:** {_ans}")
+            return jsonify({"answer": "\n\n".join(_lines), "sources": _sources})
         _a, _s = clean_response(_ans, _sources, query)
         return jsonify({"answer": _a, "sources": _s})
 
@@ -912,18 +1016,28 @@ def chat():
     ]
     if any(t in q for t in _REPEATED_CLIENT_TRIGGERS):
         client_counts = {}
+        client_projects = {}
         for row in ALL_META_ROWS:
             c = row.get("client", "").strip()
             if c:
                 client_counts[c] = client_counts.get(c, 0) + 1
+                client_projects.setdefault(c, []).append(row.get("project_name", ""))
         repeated = {c: n for c, n in client_counts.items() if n > 1}
         if repeated:
             repeated_sorted = sorted(repeated.items(), key=lambda x: -x[1])
-            lines = "\n".join(f"- **{c}** ({n} projects)" for c, n in repeated_sorted)
+            wants_overview = any(s in q for s in ["overview", "brief", "summarize", "summarise", "details"])
+            if wants_overview:
+                lines = []
+                for c, n in repeated_sorted:
+                    plist = sorted(set(p for p in client_projects.get(c, []) if p))
+                    lines.append(f"- **{c}** ({n} projects): " + "; ".join(plist[:8]))
+                text = "\n".join(lines)
+            else:
+                text = "\n".join(f"- **{c}** ({n} projects)" for c, n in repeated_sorted)
             return jsonify({
                 "answer": (
-                    f"**{len(repeated)} clients** have worked with us on more than one project:\n\n"
-                    f"{lines}"
+                    f"Yes — **{len(repeated)} clients** are repeated (worked on more than one project).\n\n"
+                    f"**Count:** {len(repeated)} repeated clients\n\n{text}"
                 ),
                 "sources": []
             })
