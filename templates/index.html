@@ -128,6 +128,11 @@
     .bubble-inner h3 { font-family:'Syne',sans-serif; font-size:13.5px; font-weight:700; color:var(--accent2); margin:12px 0 4px; }
     .bubble-inner h4 { font-size:13px; font-weight:600; color:var(--subtext); margin:10px 0 3px; }
     .bubble-inner h2:first-child,.bubble-inner h3:first-child { margin-top:0; }
+    .result-table-wrap { margin-top:12px; overflow-x:auto; }
+    .result-table { width:100%; border-collapse:collapse; border:1px solid var(--border); font-size:13px; }
+    .result-table th,.result-table td { border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
+    .result-table th { background:rgba(255,255,255,0.03); color:var(--subtext); font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.4px; text-transform:uppercase; }
+    .result-table td strong { color:var(--accent); }
 
     /* Sources */
     .sources-toggle { display:flex; align-items:center; gap:6px; margin-top:10px; padding:0 4px; font-size:12px; color:var(--muted); cursor:pointer; user-select:none; transition:color 0.15s; }
@@ -581,6 +586,9 @@
 
   // ── Markdown → HTML ────────────────────────────────────────────────────────
   function mdToHtml(text) {
+    const tableHtml = projectListToTableHtml(text);
+    if (tableHtml) return tableHtml;
+
     let t = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     const lines  = t.split('\n');
     const output = [];
@@ -597,6 +605,55 @@
     }
     if (inList) output.push('</ul>');
     return output.join('\n');
+  }
+  function projectListToTableHtml(text) {
+    const lines = text.split('\n');
+    const intro = [];
+    const entries = [];
+    let current = null;
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      if (/^[-*•]\s+/.test(line)) {
+        if (current) entries.push(current.trim());
+        current = line.replace(/^[-*•]\s+/, '').trim();
+      } else if (current) {
+        current += ' ' + line;
+      } else {
+        intro.push(line);
+      }
+    }
+    if (current) entries.push(current.trim());
+    if (entries.length < 2) return null;
+
+    const parsed = entries.map((entry) => {
+      const cells = entry.split(/\s*\|\s*/).map(c => c.trim()).filter(Boolean);
+      if (!cells.length) return null;
+      const row = { project: cells[0] };
+      for (let i = 1; i < cells.length; i++) {
+        const match = cells[i].match(/^([^:]+):\s*(.+)$/);
+        if (match) row[match[1].toLowerCase().trim()] = match[2].trim();
+      }
+      return row;
+    }).filter(Boolean);
+
+    const hasStructuredRows = parsed.every(r => r.client || r.industry || r.country || r.type || r.year);
+    if (!hasStructuredRows) return null;
+
+    const columns = ['project', 'client', 'industry', 'country', 'type', 'year']
+      .filter(col => parsed.some(r => r[col]));
+    const labels = { project: 'Project', client: 'Client', industry: 'Industry', country: 'Country', type: 'Type', year: 'Year' };
+    const escape = (v='') => v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+    const introHtml = intro.length ? `<p>${inlineFormat(escape(intro.join(' ')))}</p>` : '';
+    const headHtml = columns.map(col => `<th>${labels[col]}</th>`).join('');
+    const bodyHtml = parsed.map(row => `<tr>${columns.map((col) => {
+      const value = escape(row[col] || '—');
+      return col === 'project' ? `<td><strong>${value}</strong></td>` : `<td>${value}</td>`;
+    }).join('')}</tr>`).join('');
+
+    return `${introHtml}<div class="result-table-wrap"><table class="result-table"><thead><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table></div>`;
   }
   function inlineFormat(t) {
     return t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`(.+?)`/g,'<code>$1</code>');
