@@ -445,16 +445,39 @@ def _parse_query_filters(query: str) -> dict:
     year_match = _re.search(r"\b(19\d{2}|20\d{2})\b", q)
     year = int(year_match.group(1)) if year_match else None
 
+    def _contains(text: str, token: str) -> bool:
+        token = token.strip().lower()
+        if not token:
+            return False
+        if len(token) <= 3:
+            return bool(_re.search(r"\b" + _re.escape(token) + r"\b", text))
+        return token in text
+
     country = None
     known_countries = sorted(
         {str(r.get("country", "")).strip().lower() for r in ALL_META_ROWS if str(r.get("country", "")).strip()},
         key=len,
         reverse=True,
     )
-    for c in known_countries:
-        if c and c in q:
-            country = c
+    country_aliases = {
+        "us": "usa",
+        "u.s.": "usa",
+        "u.s": "usa",
+        "united states": "usa",
+        "uae": "uae",
+        "uk": "uk",
+        "u.k.": "uk",
+        "u.k": "uk",
+    }
+    for alias, canon in country_aliases.items():
+        if _contains(q, alias):
+            country = canon
             break
+    if not country:
+        for c in known_countries:
+            if c and _contains(q, c):
+                country = c
+                break
 
     industry_rows = detect_industries_in_query(query)
     industry_ids = {r.get("project_id", "") for r in industry_rows}
@@ -462,7 +485,6 @@ def _parse_query_filters(query: str) -> dict:
     return {
         "year": year,
         "country": country,
-        "industry_rows": industry_rows,
         "industry_ids": industry_ids,
     }
 
@@ -801,7 +823,7 @@ def chat():
         "have we done", "did we do", "projects in", "studies in", "work in",
         "show", "list", "count", "how many", "overview", "brief", "summary",
     ]
-    if _combo_hits >= 2 and any(t in q for t in _combo_triggers):
+    if _combo_hits >= 2 and (any(t in q for t in _combo_triggers) or len(query.split()) <= 10):
         combo_rows = _apply_metadata_filters(
             ALL_META_ROWS,
             year=_filters["year"],
@@ -810,6 +832,7 @@ def chat():
         )
         if combo_rows:
             rows_text = format_project_rows(combo_rows)
+            wants_overview = any(t in q for t in ["overview", "brief", "summary", "summarize", "summarise", "details"])
             parts = []
             if _has_sector:
                 parts.append("sector")
@@ -818,6 +841,33 @@ def chat():
             if _has_year:
                 parts.append(str(_filters["year"]))
             filter_label = ", ".join(parts)
+            if wants_overview and len(combo_rows) <= 20:
+                from openai import OpenAI as _OAI_combo
+                _oai = _OAI_combo(api_key=OPENAI_KEY)
+                _r = _oai.chat.completions.create(
+                    model="gpt-4o",
+                    messages=[
+                        {
+                            "role": "system",
+                            "content": (
+                                "You are a project archive analyst. Use ONLY this metadata list and write a concise "
+                                "project-by-project overview. For each project include objective/theme, client, "
+                                "methodology/study type, country, and year when available. Do not invent missing fields."
+                            ),
+                        },
+                        {"role": "user", "content": f"Project list:\n{rows_text}\n\nUser query: {query}"},
+                    ],
+                    temperature=0.2,
+                    max_tokens=1600,
+                )
+                return jsonify({
+                    "answer": (
+                        f"Yes — we have done projects for this filter (**{filter_label}**).\n\n"
+                        f"**Count:** {len(combo_rows)} project(s)\n\n"
+                        f"{_r.choices[0].message.content.strip()}"
+                    ),
+                    "sources": []
+                })
             return jsonify({
                 "answer": (
                     f"Yes — we have done projects for this filter (**{filter_label}**).\n\n"
@@ -1007,6 +1057,7 @@ def chat():
     # ══════════════════════════════════════════════════════════════════════
     _REPEATED_CLIENT_TRIGGERS = [
         "repeated client", "repeat client", "clients repeated",
+        "repeated studies", "repeat studies", "repetitive studies",
         "clients appear more than", "clients with more than one",
         "clients with multiple", "multiple project", "more than one project",
         "clients more than once", "client more than once",
