@@ -647,6 +647,80 @@ def clean_response(answer: str, sources: list, query: str = "") -> tuple:
     return answer, sources
 
 
+def is_structured_extraction_query(query: str) -> bool:
+    q = query.lower()
+    triggers = [
+        "sample size", "repetitive stud", "repeated stud", "multiple projects analyzed",
+        "projects_summary", "overview_repeated_studies", "structured output",
+        "return only structured output", "sector + year", "country + year", "sector + country",
+        "information extraction and synthesis engine for research studies",
+    ]
+    return any(t in q for t in triggers)
+
+
+def extract_year_from_query(query: str):
+    import re
+    m = re.search(r"\b(19|20)\d{2}\b", query)
+    return m.group(0) if m else None
+
+
+def extract_country_from_query(query: str):
+    q = query.lower()
+    countries = sorted({
+        (row.get("country") or "").strip()
+        for row in ALL_META_ROWS if (row.get("country") or "").strip()
+    }, key=lambda x: -len(x))
+    for c in countries:
+        if c.lower() in q:
+            return c
+    return None
+
+
+def filter_rows_by_query_constraints(query: str):
+    year = extract_year_from_query(query)
+    country = extract_country_from_query(query)
+    industry_rows = detect_industries_in_query(query)
+    industry_project_ids = {
+        r.get("project_id") or r.get("project_name")
+        for r in industry_rows
+    }
+    requires_industry = bool(industry_project_ids)
+
+    filtered = []
+    for row in ALL_META_ROWS:
+        if year and str(row.get("year", "")).strip() != str(year):
+            continue
+        if country and country.lower() not in (row.get("country", "") or "").lower():
+            continue
+        if requires_industry:
+            pid = row.get("project_id") or row.get("project_name")
+            if pid not in industry_project_ids:
+                continue
+        filtered.append(row)
+
+    return filtered, {"year": year, "country": country, "requires_industry": requires_industry}
+
+
+def build_not_found_structured_payload() -> dict:
+    return {
+        "sample_size": ["Sample size: Not reported"],
+        "repeated_studies": {
+            "exists": "NO",
+            "count": 0,
+            "studies": []
+        },
+        "overview_repeated_studies": "No repeated studies found",
+        "projects_summary": {
+            "multiple_projects": "NO",
+            "count": 0,
+            "projects": []
+        },
+        "methodology": "Not available",
+        "key_findings": "No studies found for given filters",
+        "sources": []
+    }
+
+
 # ── Auth Routes ───────────────────────────────────────────────────────────────
 
 @app.route("/login")
@@ -731,6 +805,105 @@ def chat():
         return jsonify({"error": "Empty query"}), 400
 
     q = query.lower()
+
+    # ══════════════════════════════════════════════════════════════════════
+    # STRICT STRUCTURED EXTRACTION MODE
+    # Returns a JSON-only response for research-study extraction queries.
+    # ══════════════════════════════════════════════════════════════════════
+    if is_structured_extraction_query(query):
+        filtered_rows, filter_meta = filter_rows_by_query_constraints(query)
+        if not filtered_rows and any([
+            filter_meta.get("year"),
+            filter_meta.get("country"),
+            filter_meta.get("requires_industry"),
+        ]):
+            payload = build_not_found_structured_payload()
+            return jsonify({"answer": json.dumps(payload, ensure_ascii=False, indent=2), "sources": []})
+
+        allowed_projects = sorted({
+            (r.get("project_name") or "").strip()
+            for r in filtered_rows if (r.get("project_name") or "").strip()
+        })
+        if not allowed_projects:
+            payload = build_not_found_structured_payload()
+            return jsonify({"answer": json.dumps(payload, ensure_ascii=False, indent=2), "sources": []})
+
+        docs = retrieve_docs(query, broad=True)
+        if allowed_projects:
+            allowed_set = {p.lower() for p in allowed_projects}
+            docs = [d for d in docs if (d.metadata.get("project", "") or "").strip().lower() in allowed_set]
+        context = clean_context(docs[:20]) if docs else ""
+        sources = extract_sources(docs[:20], max_per_project=2)
+
+        study_lines = []
+        for r in filtered_rows[:200]:
+            study_lines.append(
+                f"- {r.get('project_name','')} | Client: {r.get('client','')} | Industry: {r.get('industry','')} | "
+                f"Country: {r.get('country','')} | Methodology: {r.get('methodology','')} | Year: {r.get('year','')}"
+            )
+
+        system_prompt = """You are an information extraction and synthesis engine for research studies.
+Follow these rules exactly:
+1) Extract ONLY explicit sample sizes. If unavailable -> "Sample size: Not reported". Never infer.
+2) Detect repetitive studies by same title OR authors+year OR same dataset/source.
+3) If repeated studies exist, summarize differences (methodology/geography/year updates). Else "No repeated studies found".
+4) Project coverage must be exactly YES/NO with count and project list.
+5) Filters are strict (sector+year, country+year, sector+country). If no match -> "No studies found for given filters".
+6) Output must be valid JSON with this schema:
+{
+  "sample_size": [...],
+  "repeated_studies": {"exists":"YES/NO","count":0,"studies":[...]},
+  "overview_repeated_studies":"...",
+  "projects_summary":{"multiple_projects":"YES/NO","count":0,"projects":[...]},
+  "methodology":"...",
+  "key_findings":"...",
+  "sources":[...]
+}
+7) Missing fields => "Not available". Keep concise. No markdown. JSON only."""
+
+        user_prompt = (
+            f"USER QUERY:\n{query}\n\n"
+            f"FILTERED PROJECT ROWS (authoritative):\n" + "\n".join(study_lines) + "\n\n"
+            f"RETRIEVED CONTEXT CHUNKS:\n{context}\n\n"
+            "Use FILTERED PROJECT ROWS as the source of truth for project coverage and filters. "
+            "Use retrieved chunks only for sample-size/methodology/findings if explicitly present. "
+            "If nothing explicit is found, say Not available."
+        )
+
+        try:
+            from openai import OpenAI as _OAI_struct
+            client = _OAI_struct(api_key=OPENAI_KEY)
+            r = client.chat.completions.create(
+                model="gpt-4o",
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                temperature=0,
+                max_tokens=900,
+            )
+            raw = (r.choices[0].message.content or "").strip()
+            raw = raw.replace("```json", "").replace("```", "").strip()
+            payload = json.loads(raw)
+        except Exception:
+            payload = build_not_found_structured_payload()
+
+        if not isinstance(payload, dict):
+            payload = build_not_found_structured_payload()
+
+        payload.setdefault("sample_size", ["Sample size: Not reported"])
+        payload.setdefault("repeated_studies", {"exists": "NO", "count": 0, "studies": []})
+        payload.setdefault("overview_repeated_studies", "No repeated studies found")
+        payload.setdefault("projects_summary", {
+            "multiple_projects": "YES" if len(allowed_projects) > 1 else "NO",
+            "count": len(allowed_projects),
+            "projects": allowed_projects,
+        })
+        payload.setdefault("methodology", "Not available")
+        payload.setdefault("key_findings", "Not available")
+        payload["sources"] = list(dict.fromkeys([s.get("display", "") for s in sources if s.get("display")]))[:12]
+
+        return jsonify({"answer": json.dumps(payload, ensure_ascii=False, indent=2), "sources": sources})
 
     # ── last_ai: ONLY the immediately preceding assistant message ─────────
     # Using reversed(history) would scan too far back and pick up project
